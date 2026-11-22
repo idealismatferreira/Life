@@ -607,13 +607,17 @@ const etapaVigente = p => (p.etapas || []).find(e => !e.concluida) || null;
 
 /* Projetos que estavam previstos NESTA SEMANA e ficaram sem registro.
    Fecha na segunda-feira: semana nova, lista limpa.
-   Ignora quem ja esta na lista de hoje (evita linha duplicada). */
-function resgateDaSemana(projetos, log, hoje) {
+   Ignora quem ja esta na lista de hoje (evita linha duplicada),
+   inclusive quem voce ja agendou pra hoje a partir daqui. */
+function resgateDaSemana(projetos, log, hoje, agenda) {
   const inicio = chaveSemanaISO(hoje);
+  const agendadoHoje = {};
+  (agenda || []).forEach(a => { if (avancaProjeto(a) && ocorreNoDia(a, hoje)) agendadoHoje[a.projId] = true; });
   const out = [];
   (projetos || []).forEach(p => {
     if (!ehRecorrente(p)) return;
     if (previstoNoDia(p, hoje)) return;
+    if (agendadoHoje[p.projId]) return;
     if (feitoNoDia(log, p.projeto, hoje) > 0) return;
     const faltou = [];
     for (let d = inicio; d < hoje; d = somaDias(d, 1)) {
@@ -1875,6 +1879,18 @@ function resetRotinas(list) {
     setAgenda(prev => prev.some(a => a.id === item.id) ? prev.map(a => a.id === item.id ? item : a) : [...prev, item]);
     setAgendando(null);
   }
+  /* "Ficaram para trás" -> hoje: vira um compromisso de hoje ligado ao projeto.
+     O check dele avança a trilha normalmente (mesma passada, mesmas 💎). Devolve a key da linha. */
+  function agendarResgateHoje(p, hora) {
+    const item = {
+      id: uid(), titulo: "", data: todayISO(), hora: hora || "", duracao: 0,
+      projId: p.projId, esforco: "", repetir: "", dias: [], excecoes: []
+    };
+    setAgenda(prev => [...prev, item]);
+    setToast({ txt: "📅 " + (p.emoji || "📌") + " " + p.projeto + " · hoje" + (hora ? " às " + hora : ""), id: uid(),
+      desfazer: () => { setAgenda(prev => prev.filter(a => a.id !== item.id)); setToast(null); } });
+    return "a-" + item.id;
+  }
   // soDia: esconde só uma ocorrência de um compromisso que repete
   function excluirAgenda(item, soDia) {
     setAgenda(prev => soDia
@@ -2048,6 +2064,7 @@ function resetRotinas(list) {
     agenda: agenda,
     log: log,
     onCheckin: avancar,
+    onAgendarHoje: agendarResgateHoje,
     onEdit: p => setEditing({ ref: p, ...p }),
     onCotar: cotar,
     onCotarAvulsa: cotarAv,
@@ -3254,6 +3271,7 @@ function FilaDoDia({ dia, entradas, log, onTick, onAbrir, onCotar, onCotarAvulsa
 
     return /*#__PURE__*/React.createElement("div", {
       key: e.key,
+      "data-fila-key": e.key,
       ref: el => { refs.current[e.key] = el; },
       className: "row",
       style: {
@@ -3323,8 +3341,72 @@ function FilaDoDia({ dia, entradas, log, onTick, onAbrir, onCotar, onCotarAvulsa
   }));
 }
 
+/* ============ PASSAR PRA HOJE: QUE HORAS? ============
+   Padrão é agendar (entra na lista de hoje com o horário escolhido).
+   "Concluir agora" fica como opção secundária. */
+const minParaHora = m => String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
+// próximas meias horas a partir de agora ("" se o dia já acabou)
+function proximasMeiasHoras(n) {
+  const d = new Date();
+  let m = Math.ceil((d.getHours() * 60 + d.getMinutes() + 1) / 30) * 30;
+  const out = [];
+  for (; out.length < n && m < 24 * 60; m += 30) out.push(minParaHora(m));
+  return out;
+}
+function PassarHojeModal({ p, et, gemas, horaInicial, onAgendar, onConcluir, onClose }) {
+  const [hora, setHora] = useState(horaInicial || "");
+  const sugestoes = proximasMeiasHoras(4);
+  const chip = (ativo, label, onClick, key) => /*#__PURE__*/React.createElement("span", {
+    key: key || label,
+    onClick: onClick,
+    style: {
+      cursor: "pointer", fontSize: 12, padding: "6px 11px", borderRadius: 8, whiteSpace: "nowrap",
+      background: ativo ? "var(--lime-soft)" : "var(--bg-elev2)",
+      border: "1px solid " + (ativo ? "var(--lime)" : "var(--border-strong)"),
+      color: ativo ? "var(--lime)" : "var(--text-2)"
+    }
+  }, label);
+  const agendar = () => onAgendar(hora);
+  return /*#__PURE__*/React.createElement("div", { className: "modal-bg", onClick: onClose },
+    /*#__PURE__*/React.createElement("div", {
+      className: "modal", onClick: e => e.stopPropagation(),
+      onKeyDown: e => { if (e.key === "Enter") agendar(); if (e.key === "Escape") onClose(); }
+    },
+      /*#__PURE__*/React.createElement("div", { className: "row", style: { justifyContent: "space-between", marginBottom: 4 } },
+        /*#__PURE__*/React.createElement("span", { style: { fontSize: 16, fontWeight: 600 } }, "📅 Passar pra hoje"),
+        /*#__PURE__*/React.createElement("span", { onClick: onClose, style: { cursor: "pointer", color: "var(--text-3)", fontSize: 18 } }, "✕")),
+      /*#__PURE__*/React.createElement("div", {
+        style: { fontSize: 12, color: "var(--text-3)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }
+      }, (p.emoji || "📌") + " " + p.projeto),
+      /*#__PURE__*/React.createElement("div", {
+        style: { fontSize: 14, fontWeight: 600, marginTop: 2, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }
+      }, et ? et.texto : ""),
+
+      /*#__PURE__*/React.createElement("div", { style: { marginTop: 16 } },
+        /*#__PURE__*/React.createElement("label", null, "Que horas?"),
+        /*#__PURE__*/React.createElement("div", { className: "row", style: { gap: 6, flexWrap: "wrap", alignItems: "center" } },
+          /*#__PURE__*/React.createElement("input", {
+            type: "time", value: hora,
+            onChange: e => setHora(e.target.value),
+            style: { width: 110, padding: "6px 8px", fontSize: 12.5 }
+          }),
+          ...sugestoes.map(h => chip(hora === h, h, () => setHora(h), "h" + h)),
+          chip(!hora, "sem horário", () => setHora(""), "semhora"))),
+
+      /*#__PURE__*/React.createElement("button", {
+        className: "btn btn-primary",
+        style: { width: "100%", marginTop: 18, padding: "11px 14px", fontSize: 14 },
+        onClick: agendar
+      }, "📅 Agendar pra hoje" + (hora ? " às " + hora : "")),
+      /*#__PURE__*/React.createElement("div", { style: { textAlign: "center", marginTop: 10 } },
+        /*#__PURE__*/React.createElement("button", {
+          className: "btn btn-ghost btn-sm",
+          onClick: onConcluir
+        }, "✓ Concluir agora · +" + gemas + " 💎"))));
+}
+
 /* ============ ABA CHECK-INS: A FILA DO DIA ============ */
-function CheckinsView({ projetos, rotinas, agenda, log, onCheckin, onEdit, onCotar, onCotarAvulsa, onTick, onAbrir, onNovo, ordemDia, onReordenar, onResetOrdem }) {
+function CheckinsView({ projetos, rotinas, agenda, log, onCheckin, onAgendarHoje, onEdit, onCotar, onCotarAvulsa, onTick, onAbrir, onNovo, ordemDia, onReordenar, onResetOrdem }) {
   const hoje = todayISO();
   const [diaSel, setDiaSel] = useState(hoje);
   const [adiado, setAdiado] = useState(() => {
@@ -3334,11 +3416,6 @@ function CheckinsView({ projetos, rotinas, agenda, log, onCheckin, onEdit, onCot
     setAdiado(v);
     try { v ? localStorage.setItem(LS_ADIADO, hoje) : localStorage.removeItem(LS_ADIADO); } catch (e) {}
   };
-  const resgate = useMemo(
-    () => diaSel === hoje ? resgateDaSemana(projetos, log, hoje) : [],
-    [projetos, log, diaSel, hoje]);
-  const inicio = chaveSemanaISO(diaSel);
-  const dias = Array.from({ length: 7 }, (_, i) => somaDias(inicio, i));
   const entradas = useMemo(
     () => agendaDoDia(diaSel, projetos, rotinas, agenda, log),
     [diaSel, projetos, rotinas, agenda, log]);
@@ -3346,6 +3423,72 @@ function CheckinsView({ projetos, rotinas, agenda, log, onCheckin, onEdit, onCot
   const ordem = (ordemDia || {})[diaSel];
   const fila = useMemo(() => ordenarFila(entradas, ordem), [entradas, ordem]);
   const temOrdem = !!(ordem && ordem.length);
+  const resgate = useMemo(
+    () => diaSel === hoje ? resgateDaSemana(projetos, log, hoje, agenda) : [],
+    [projetos, log, agenda, diaSel, hoje]);
+  const [passando, setPassando] = useState(null); // { p, idx, hora } -> modal "que horas?"
+  /* ---- arrastar do "Ficaram para trás" para "Check-ins de Hoje" ----
+     Mesma alça ⠿ e pointer events da fila. Soltando sobre a lista, abre o "que horas?"
+     já com o horário de quem ficou logo acima (ou abaixo) do ponto onde você soltou. */
+  const filaRef = useRef(null);
+  const rgRef = useRef(null);
+  const [rg, setRg] = useState(null);
+  const atualizarRg = d => { rgRef.current = d; setRg(d); };
+  const alvoRg = (x, y) => {
+    const box = filaRef.current;
+    if (!box) return { sobre: false };
+    const r = box.getBoundingClientRect();
+    const sobre = y >= r.top - 24 && y <= r.bottom + 24 && x >= r.left - 24 && x <= r.right + 24;
+    const linhas = Array.from(box.querySelectorAll("[data-fila-key]")).map(el => el.getBoundingClientRect());
+    let idx = 0;
+    linhas.forEach(l => { if (l.top + l.height / 2 < y) idx++; });
+    let linhaY = null;
+    if (linhas.length) linhaY = idx < linhas.length ? linhas[idx].top - r.top - 4 : linhas[linhas.length - 1].bottom - r.top + 1;
+    return { sobre, idx, linhaY };
+  };
+  const pegarRg = (ev, p) => {
+    ev.preventDefault();
+    if (ev.currentTarget.setPointerCapture) ev.currentTarget.setPointerCapture(ev.pointerId);
+    atualizarRg({ p, x: ev.clientX, y: ev.clientY, ...alvoRg(ev.clientX, ev.clientY) });
+  };
+  const moverRg = ev => {
+    if (!rgRef.current) return;
+    atualizarRg({ ...rgRef.current, x: ev.clientX, y: ev.clientY, ...alvoRg(ev.clientX, ev.clientY) });
+  };
+  const soltarRg = () => {
+    const d = rgRef.current;
+    if (!d) return;
+    atualizarRg(null);
+    if (!d.sobre) return;
+    const acima = fila[d.idx - 1], abaixo = fila[d.idx];
+    const hora = (acima && acima.hora) || (abaixo && abaixo.hora) || proximasMeiasHoras(1)[0] || "";
+    setPassando({ p: d.p, idx: d.idx, hora });
+  };
+  const cancelarRg = () => atualizarRg(null);
+  const arrastandoRg = !!rg;
+  useEffect(() => {
+    if (!arrastandoRg) return;
+    const t = setInterval(() => {
+      const d = rgRef.current;
+      if (!d) return;
+      const borda = 70, v = d.y < borda ? -10 : d.y > window.innerHeight - borda ? 10 : 0;
+      if (v) { window.scrollBy(0, v); atualizarRg({ ...d, ...alvoRg(d.x, d.y) }); }
+    }, 16);
+    return () => clearInterval(t);
+  }, [arrastandoRg]);
+  const confirmarPassar = hora => {
+    const { p, idx } = passando;
+    setPassando(null);
+    const key = onAgendarHoje(p, hora);
+    // se este dia já tem ordem arrastada, a linha nova entra exatamente onde você soltou
+    if (idx != null && temOrdem) {
+      const keys = fila.map(x => x.key);
+      keys.splice(Math.min(idx, keys.length), 0, key);
+      onReordenar(hoje, keys);
+    }
+  };
+  const inicio = chaveSemanaISO(diaSel);
+  const dias = Array.from({ length: 7 }, (_, i) => somaDias(inicio, i));
   const total = entradas.length, ok = entradas.filter(e => e.feita).length;
   const pct = total ? Math.round(ok / total * 100) : 0;
   const totalDia = iso => (log || []).filter(ev => String(ev.data).slice(0, 10) === iso).length;
@@ -3457,11 +3600,27 @@ function CheckinsView({ projetos, rotinas, agenda, log, onCheckin, onEdit, onCot
         resgate.map(({ p, faltou }) => {
           const et = etapaVigente(p);
           const quando = faltou.map(d => DIAS_CURTO[idxDia(d)]).join(", ");
+          const pegando = rg && rg.p.projId === p.projId;
           return /*#__PURE__*/React.createElement("div", {
             key: "rg-" + p.projId,
             className: "row",
-            style: { gap: 10, alignItems: "center", padding: "9px 0", borderTop: "1px solid var(--border)" }
+            style: {
+              gap: 8, alignItems: "center", padding: "9px 0", borderTop: "1px solid var(--border)",
+              opacity: pegando ? .35 : 1
+            }
           },
+            et && /*#__PURE__*/React.createElement("span", {
+              title: "segure e arraste para os Check-ins de Hoje",
+              onPointerDown: ev => pegarRg(ev, p),
+              onPointerMove: moverRg,
+              onPointerUp: soltarRg,
+              onPointerCancel: cancelarRg,
+              style: {
+                cursor: pegando ? "grabbing" : "grab", touchAction: "none", userSelect: "none", WebkitUserSelect: "none",
+                color: pegando ? "var(--lime)" : "var(--text-3)", fontSize: 18, lineHeight: 1,
+                padding: "10px 4px 10px 0", flex: "none", alignSelf: "stretch", display: "flex", alignItems: "center"
+              }
+            }, "⠿"),
             /*#__PURE__*/React.createElement("div", { style: { flex: 1, minWidth: 0 } },
               /*#__PURE__*/React.createElement("div", {
                 style: { fontSize: 11, color: "var(--text-3)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }
@@ -3475,12 +3634,32 @@ function CheckinsView({ projetos, rotinas, agenda, log, onCheckin, onEdit, onCot
             /*#__PURE__*/React.createElement("button", {
               className: "btn btn-sm",
               style: { flex: "none", borderColor: "var(--lime-dim)", color: "var(--lime)" },
-              onClick: () => et ? onCheckin(p, hoje) : onEdit(p)
-            }, et ? "passar pra hoje · +" + onCotar(p, hoje).gemas + " 💎" : "definir"));
+              onClick: () => et ? setPassando({ p, idx: null, hora: proximasMeiasHoras(1)[0] || "" }) : onEdit(p)
+            }, et ? "📅 passar pra hoje · +" + onCotar(p, hoje).gemas + " 💎" : "definir"));
         }),
         /*#__PURE__*/React.createElement("div", {
           style: { fontSize: 10, color: "var(--text-3)", marginTop: 9, lineHeight: 1.5 }
-        }, "registra o check-in com a data de hoje · a lista zera toda segunda"))),
+        }, "passar pra hoje agenda na lista de hoje · ⠿ arraste direto pra lista · a lista zera toda segunda"))),
+
+    /*#__PURE__*/React.createElement("div", {
+      ref: filaRef,
+      style: {
+        position: "relative", borderRadius: 12, transition: "outline-color .15s, background .15s",
+        outline: "1.5px dashed " + (rg && rg.sobre ? "var(--lime)" : rg ? "var(--border-strong)" : "transparent"),
+        outlineOffset: 5,
+        background: rg && rg.sobre ? "var(--lime-soft)" : "transparent"
+      }
+    },
+    /*#__PURE__*/React.createElement("div", {
+      style: { fontSize: 13, fontWeight: 700, color: "var(--text)", margin: "0 0 6px" }
+    }, diaSel === hoje ? "✅ Check-ins de Hoje" : "✅ Check-ins do dia"),
+
+    rg && rg.sobre && rg.linhaY != null && /*#__PURE__*/React.createElement("div", {
+      style: {
+        position: "absolute", left: 0, right: 0, top: rg.linhaY, height: 3, borderRadius: 2,
+        background: "var(--lime)", boxShadow: "0 0 10px var(--lime)", zIndex: 6, pointerEvents: "none"
+      }
+    }),
 
     total > 1 && /*#__PURE__*/React.createElement("div", {
       className: "row",
@@ -3507,13 +3686,36 @@ function CheckinsView({ projetos, rotinas, agenda, log, onCheckin, onEdit, onCot
       /*#__PURE__*/React.createElement("div", { style: { fontSize: 13, color: "var(--text-2)", marginBottom: 6 } },
         "Nada previsto"),
       /*#__PURE__*/React.createElement("div", { style: { fontSize: 11.5, color: "var(--text-3)", lineHeight: 1.5 } },
-        "Agende um compromisso ou dê recorrência e horário a um projeto no ✎.")),
+        "Agende um compromisso ou dê recorrência e horário a um projeto no ✎."))),
 
     /*#__PURE__*/React.createElement("button", {
       className: "btn btn-ghost btn-sm",
       style: { marginTop: 8, marginLeft: 50 },
       onClick: () => onNovo(diaSel)
-    }, "＋ agendar neste dia")
+    }, "＋ agendar neste dia"),
+
+    // cartão que segue o dedo enquanto arrasta um atrasado
+    rg && /*#__PURE__*/React.createElement("div", {
+      style: {
+        position: "fixed", left: rg.x - 22, top: rg.y - 22, zIndex: 70, pointerEvents: "none",
+        maxWidth: 280, padding: "9px 12px", borderRadius: 11, display: "flex", gap: 8, alignItems: "center",
+        background: "var(--card)", border: "1px solid var(--lime-dim)", boxShadow: "0 12px 30px #000b",
+        fontSize: 13, fontWeight: 600, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis"
+      }
+    },
+      /*#__PURE__*/React.createElement("span", { style: { color: "var(--lime)", fontSize: 16 } }, "⠿"),
+      /*#__PURE__*/React.createElement("span", { style: { overflow: "hidden", textOverflow: "ellipsis" } },
+        (rg.p.emoji || "📌") + " " + (etapaVigente(rg.p) ? etapaVigente(rg.p).texto : rg.p.projeto))),
+
+    passando && /*#__PURE__*/React.createElement(PassarHojeModal, {
+      p: passando.p,
+      et: etapaVigente(passando.p),
+      gemas: onCotar(passando.p, hoje).gemas,
+      horaInicial: passando.hora,
+      onAgendar: confirmarPassar,
+      onConcluir: () => { const p = passando.p; setPassando(null); onCheckin(p, hoje); },
+      onClose: () => setPassando(null)
+    })
   );
 }
 
