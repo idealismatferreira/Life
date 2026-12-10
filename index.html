@@ -122,6 +122,69 @@
   .loja-switch.on span{transform:translateX(16px);background:#0b0f0c;}
   .hscroll{display:flex;overflow-x:auto;scrollbar-width:none;}
   .hscroll::-webkit-scrollbar{display:none;}
+  /* ---- pomodoro 🍅 ---- */
+  .pomo{max-width:520px;margin:18px auto 0;display:flex;flex-direction:column;gap:14px;}
+  .pomo-card{background:var(--card);border:1px solid var(--border-strong);border-radius:18px;padding:16px;}
+  .pomo-fases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border-radius:14px;background:var(--bg-elev);border:1px solid #222c22;}
+  .pomo-fase{font-family:inherit;height:38px;border:0;border-radius:10px;background:transparent;color:#84978a;font-size:12.5px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;}
+  .pomo-fase.on{background:#1d2b17;color:var(--pc);}
+  .pomo-ring{position:relative;width:min(70vw,260px);aspect-ratio:1/1;margin:14px auto 0;}
+  .pomo-ring svg{width:100%;height:100%;transform:rotate(-90deg);display:block;}
+  .pomo-ring .arco{transition:stroke-dashoffset .3s linear,stroke .3s;}
+  .pomo-centro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;}
+  .pomo-tempo{font-size:clamp(46px,14vw,62px);font-weight:300;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1;}
+  .pomo-sub{font-size:12px;color:var(--text-3);}
+  .pomo-ciclos{display:flex;gap:6px;}
+  .pomo-ciclos span{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--lime-dim);box-sizing:border-box;}
+  .pomo-ciclos span.on{background:var(--lime);border-color:var(--lime);}
+  .pomo-ciclos span.agora{border-color:var(--lime);animation:pulse-dot 1.6s ease infinite;}
+  .pomo-ctrl{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:18px;}
+  .pomo-play{font-family:inherit;height:56px;min-width:156px;padding:0 26px;border-radius:28px;border:1.5px solid var(--pc);background:var(--pc);color:#0b0f0c;font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s,filter .15s;}
+  .pomo-play:hover{filter:brightness(.92);}
+  .pomo-play:active{transform:scale(.96);}
+  .pomo-play.rodando{background:transparent;color:var(--pc);}
+  .pomo-ic{font-family:inherit;width:46px;height:46px;border-radius:50%;border:1px solid var(--border-strong);background:var(--bg-elev);color:var(--text-2);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;flex:none;transition:.15s;}
+  .pomo-ic:hover{color:var(--text);}
+  .pomo-ic.alerta{border-color:var(--warn);color:var(--warn);}
+  .pomo-ic[disabled]{opacity:.3;cursor:default;}
+  .pomo-dica{text-align:center;font-size:12px;color:var(--warn);min-height:18px;margin-top:10px;}
+  .pomo-h{font-size:11.5px;color:#84978a;font-weight:600;letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:8px;}
+  .pomo-alvo{display:flex;align-items:center;gap:10px;margin-top:14px;}
+  .pomo-alvo select{flex:1;min-width:0;}
+  .pomo-nota-in{display:flex;gap:8px;align-items:flex-end;margin-top:12px;}
+  .pomo-nota-in textarea{resize:none;min-height:46px;line-height:1.4;}
+  .pomo-nota-in .btn{height:46px;flex:none;}
+  .pomo-nota{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--border);}
+  .pomo-nota:first-child{border-top:0;}
+  .pomo-nota-txt{flex:1;min-width:0;font-size:14px;line-height:1.45;white-space:pre-wrap;word-break:break-word;}
+  .pomo-nota-meta{font-size:11px;color:var(--text-3);margin-top:3px;}
+  .pomo-nota.vista .pomo-nota-txt{color:var(--done-text);text-decoration:line-through;text-decoration-color:#8a9d8066;}
+  .pomo-check{flex:none;width:24px;height:24px;border-radius:7px;border:1.5px solid var(--border-strong);background:transparent;color:#0b0f0c;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;margin-top:1px;}
+  .pomo-check:hover{border-color:var(--lime-dim);}
+  .pomo-check.on{background:var(--done);border-color:var(--done);}
+  .pomo-cofre{margin-top:12px;font-size:13px;color:var(--text-2);background:var(--bg-elev);border:1px dashed var(--border-strong);border-radius:12px;padding:11px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;}
+  .pomo-chip{font-family:inherit;height:34px;padding:0 13px;border-radius:17px;border:1px solid var(--border-strong);background:transparent;color:var(--text-2);font-size:12px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;flex:none;white-space:nowrap;}
+  .pomo-chip small{font-weight:500;color:var(--text-3);font-size:11px;}
+  .pomo-chip.on{border-color:var(--lime);color:var(--lime);background:var(--lime-soft);}
+  .pomo-chip .x{margin-left:2px;color:var(--text-3);display:flex;}
+  .pomo-chip .x:hover{color:var(--danger);}
+  .pomo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px;}
+  .pomo-step{display:flex;align-items:center;gap:6px;}
+  .pomo-step input{text-align:center;padding:8px 2px;font-variant-numeric:tabular-nums;min-width:0;}
+  .pomo-step button{font-family:inherit;flex:none;width:36px;height:38px;border-radius:9px;border:1px solid var(--border-strong);background:var(--bg-elev2);color:var(--text);cursor:pointer;font-size:17px;padding:0;}
+  .pomo-step button:hover{border-color:var(--lime-dim);}
+  .pomo-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;font-size:13.5px;border-top:1px solid var(--border);}
+  .pomo-toggle small{display:block;font-size:11.5px;color:var(--text-3);margin-top:2px;}
+  .pomo-semana{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;height:74px;margin-top:12px;}
+  .pomo-semana div{display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;justify-content:flex-end;}
+  .pomo-semana i{display:block;width:100%;max-width:26px;border-radius:6px;background:var(--lime-soft);border:1px solid #7fd85833;min-height:4px;}
+  .pomo-semana i.hoje{background:var(--lime);border-color:var(--lime);}
+  .pomo-semana span{font-size:10.5px;color:var(--text-3);}
+  .pomo-pill{position:fixed;left:16px;bottom:24px;z-index:44;display:flex;align-items:stretch;height:50px;border-radius:25px;background:var(--bg-elev2);border:1.5px solid var(--pc);box-shadow:0 8px 24px #0009;overflow:hidden;animation:pop-in .25s ease;}
+  .pomo-pill button{font-family:inherit;border:0;background:transparent;color:var(--text);cursor:pointer;display:flex;align-items:center;gap:7px;padding:0 15px;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;}
+  .pomo-pill button:hover{background:var(--card-hover);}
+  .pomo-pill button + button{border-left:1px solid var(--border-strong);padding:0 14px;font-size:17px;}
+  .pomo-pill .pausado{font-size:11px;color:var(--text-3);font-weight:500;}
 </style>
 </head>
 <body>
@@ -1305,6 +1368,8 @@ function App() {
   const [toast, setToast] = useState(null); // {txt, id, desfazer?} -> "+20 💎"
   const [agora, setAgora] = useState(Date.now()); // relógio p/ contagem do desbloqueio
   const [sidebar, setSidebar] = useState(null); // {win, root} da janelinha flutuante
+  const pomo = usePomodoro(txt => setToast({ txt, id: uid() })); // 🍅 timer (vive no App: segue rodando entre abas)
+  const [notaRapida, setNotaRapida] = useState(false); // 💡 da pílula flutuante
   useEffect(() => {
     const t = setInterval(() => setAgora(Date.now()), 15000);
     return () => clearInterval(t);
@@ -2038,7 +2103,8 @@ function resetRotinas(list) {
     agora: agora,
     onCarteira: () => setLojaAberta("loja"),
     sidebarAberta: !!sidebar,
-    onSidebar: () => alternarSidebar()
+    onSidebar: () => alternarSidebar(),
+    pomoIdeias: pomo.pendentes
   }), sidebar && ReactDOM.createPortal(/*#__PURE__*/React.createElement(SidebarFlutuante, {
     win: sidebar.win,
     projetos: projetos,
@@ -2058,7 +2124,10 @@ function resetRotinas(list) {
     onPull: () => pull(true),
     desktop: DESKTOP,
     onFechar: () => alternarSidebar()
-  }), sidebar.root), view === "checkins" ? /*#__PURE__*/React.createElement(CheckinsView, {
+  }), sidebar.root), view === "pomodoro" ? ce(PomodoroView, {
+    pomo: pomo,
+    alvos: projetos.concat(rotinas)
+  }) : view === "checkins" ? /*#__PURE__*/React.createElement(CheckinsView, {
     projetos: projetos,
     rotinas: rotinas,
     agenda: agenda,
@@ -2216,11 +2285,18 @@ function resetRotinas(list) {
     onPausar: pausar,
     onEncerrarPausa: encerrarPausa,
     onClose: () => setLojaAberta(null)
+  }), view !== "pomodoro" && pomo.ativo && !lojaAberta && ce(PomoPill, {
+    pomo: pomo,
+    onAbrir: () => setView("pomodoro"),
+    onNota: () => setNotaRapida(true)
+  }), notaRapida && ce(PomoNotaRapida, {
+    onSalvar: pomo.addNota,
+    onClose: () => setNotaRapida(false)
   }), toast && /*#__PURE__*/React.createElement("div", {
     key: toast.id,
     className: "fade row",
     style: {
-      position: "fixed", left: "50%", bottom: 22, transform: "translateX(-50%)", zIndex: 75,
+      position: "fixed", left: "50%", bottom: view !== "pomodoro" && pomo.ativo ? 86 : 22, transform: "translateX(-50%)", zIndex: 75,
       background: "var(--bg-elev2)", border: "1px solid var(--lime-dim)", color: "var(--lime)",
       padding: toast.desfazer ? "6px 6px 6px 16px" : "9px 16px", borderRadius: 22, fontSize: 13, fontWeight: 600,
       gap: 10, width: "max-content", maxWidth: "calc(100% - 32px)", boxShadow: "0 6px 20px #0008"
@@ -2268,7 +2344,8 @@ function Header({
   agora,
   onCarteira,
   sidebarAberta,
-  onSidebar
+  onSidebar,
+  pomoIdeias
 }) {
   // indicador discreto do auto-save
   const auto = {
@@ -2413,7 +2490,7 @@ function Header({
       overflowX: "auto",
       whiteSpace: "nowrap"
     }
-  }, tab("home", "🎯 Foco"), tab("checkins", "✅ Check-ins"), tab("progresso", "📊 Progresso"), tab("calendario", "🗓️ Calendário")));
+  }, tab("home", "🎯 Foco"), tab("checkins", "✅ Check-ins"), tab("pomodoro", "🍅 Pomodoro" + (pomoIdeias ? " · 💡" + pomoIdeias : "")), tab("progresso", "📊 Progresso"), tab("calendario", "🗓️ Calendário")));
 }
 function FocusBand({
   favoritos,
@@ -5512,6 +5589,601 @@ function SidebarFlutuante({ win, projetos, rotinas, agenda, log, ordemDia, onCot
           }, fila.map(linha)),
     toast && ce("div", { key: toast.id, className: "sb-toast" }, toast.txt));
 }
+
+
+/* ============ POMODORO 🍅 ============
+   Timer de foco com tempos ajustáveis + caixinha de ideias.
+   Fica só neste aparelho (localStorage, chave própria — não mexe no sync do Sheets).
+   O relógio guarda o HORÁRIO DE TÉRMINO, não uma contagem: fechar o app,
+   trocar de aba ou o celular dormir não desregula o tempo.
+   As sessões de foco concluídas ficam em `sessoes` (base para as árvores). */
+const LS_POMO = "life_pomodoro_v1";
+const POMO_FASES = {
+  foco:  { id: "foco",  nome: "Foco",        curto: "Foco",        emoji: "🍅", cor: "#7fd858" },
+  curta: { id: "curta", nome: "Pausa curta", curto: "Pausa curta", emoji: "☕", cor: "#8be9ff" },
+  longa: { id: "longa", nome: "Pausa longa", curto: "Pausa longa", emoji: "🌿", cor: "#c9a7ff" }
+};
+const POMO_PRESETS = [
+  { id: "classico", nome: "Clássico",   foco: 25, curta: 5,  longa: 15, ciclos: 4 },
+  { id: "profundo", nome: "Profundo",   foco: 50, curta: 10, longa: 20, ciclos: 3 },
+  { id: "ultra",    nome: "Ultradiano", foco: 90, curta: 20, longa: 30, ciclos: 2 }
+];
+const POMO_CFG = { foco: 25, curta: 5, longa: 15, ciclos: 4, autoPausa: true, autoFoco: false, som: true, telaAcesa: true };
+const POMO_LIM = { foco: [1, 180], curta: [1, 60], longa: [1, 90], ciclos: [1, 12] };
+const POMO_MOBILE = typeof navigator !== "undefined" && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || "");
+const pomoClamp = (k, v) => {
+  const [a, b] = POMO_LIM[k];
+  const n = Math.round(Number(v));
+  return isNaN(n) ? a : Math.min(b, Math.max(a, n));
+};
+const pomoDur = (cfg, fase) => cfg[fase] * 60000;
+const fmtPomo = ms => {
+  const s = Math.max(0, Math.ceil(ms / 1000));
+  const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), ss = s % 60;
+  return (h ? h + ":" + String(m).padStart(2, "0") : String(m).padStart(2, "0")) + ":" + String(ss).padStart(2, "0");
+};
+const pomoTimerNovo = (cfg, fase, ciclo) => ({
+  fase, rodando: false, fimEm: 0, restanteMs: pomoDur(cfg, fase), totalMs: pomoDur(cfg, fase), ciclo: ciclo || 0, inicioEm: 0
+});
+const pomoRestante = t => t.rodando ? Math.max(0, t.fimEm - Date.now()) : t.restanteMs;
+const pomoMexido = t => t.rodando || t.restanteMs < t.totalMs;
+
+function carregarPomo() {
+  let d = {};
+  try { d = JSON.parse(localStorage.getItem(LS_POMO) || "{}") || {}; } catch (e) {}
+  const cfg = { ...POMO_CFG, ...(d.cfg || {}) };
+  ["foco", "curta", "longa", "ciclos"].forEach(k => { cfg[k] = pomoClamp(k, cfg[k]); });
+  const base = d.timer && POMO_FASES[d.timer.fase] ? d.timer.fase : "foco";
+  const timer = { ...pomoTimerNovo(cfg, base, 0), ...(d.timer && POMO_FASES[d.timer.fase] ? d.timer : {}) };
+  return {
+    cfg,
+    timer,
+    presets: Array.isArray(d.presets) ? d.presets : [],
+    notas: Array.isArray(d.notas) ? d.notas : [],
+    sessoes: Array.isArray(d.sessoes) ? d.sessoes : [],
+    alvo: d.alvo && d.alvo.projId ? d.alvo : null
+  };
+}
+
+/* som, vibração e notificação do fim de fase */
+let pomoCtx = null;
+function pomoDesbloquearSom() {
+  try {
+    const C = window.AudioContext || window.webkitAudioContext;
+    if (!C) return;
+    pomoCtx = pomoCtx || new C();
+    if (pomoCtx.state === "suspended") pomoCtx.resume();
+  } catch (e) {}
+}
+function pomoSom() {
+  try {
+    pomoDesbloquearSom();
+    const ctx = pomoCtx;
+    if (!ctx) return;
+    const t0 = ctx.currentTime + 0.05;
+    [[0, 659.3], [0.22, 784], [0.44, 1046.5]].forEach(([dt, f]) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = "sine";
+      o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t0 + dt);
+      g.gain.exponentialRampToValueAtTime(0.22, t0 + dt + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dt + 0.6);
+      o.connect(g);
+      g.connect(ctx.destination);
+      o.start(t0 + dt);
+      o.stop(t0 + dt + 0.65);
+    });
+  } catch (e) {}
+}
+function pomoPedirNotif() {
+  // no celular a notificação sem service worker não funciona — nem pede
+  try {
+    if (POMO_MOBILE || !("Notification" in window) || Notification.permission !== "default") return;
+    const r = Notification.requestPermission();
+    if (r && r.catch) r.catch(() => {});
+  } catch (e) {}
+}
+function pomoNotificar(msg) {
+  try {
+    if (!document.hidden || !("Notification" in window) || Notification.permission !== "granted") return;
+    new Notification("LIFE · Pomodoro", { body: msg, tag: "life-pomo" });
+  } catch (e) {}
+}
+
+function usePomodoro(avisar) {
+  const [st, setRaw] = useState(carregarPomo);
+  const ref = useRef(st);
+  // setter síncrono: o ref sempre tem o estado mais novo (evita corrida entre timeout e clique)
+  const set = fn => {
+    const n = typeof fn === "function" ? fn(ref.current) : fn;
+    if (n === ref.current) return;
+    ref.current = n;
+    setRaw(n);
+  };
+  const avisarRef = useRef(avisar);
+  avisarRef.current = avisar;
+
+  useEffect(() => {
+    try { localStorage.setItem(LS_POMO, JSON.stringify(st)); } catch (e) {}
+  }, [st]);
+
+  function concluirFase() {
+    const s = ref.current, t = s.timer;
+    if (!t.rodando) return;
+    const agora = Date.now();
+    if (t.fimEm > agora + 50) return; // timeout adiantado: ainda não acabou
+    const atrasado = agora - t.fimEm > 60000; // terminou com o app fechado ou dormindo
+    let sessoes = s.sessoes, ciclo = t.ciclo, prox;
+    if (t.fase === "foco") {
+      ciclo = t.ciclo + 1;
+      sessoes = sessoes.concat([{
+        id: uid(),
+        dia: isoLocal(new Date(t.fimEm)),
+        inicio: t.inicioEm || t.fimEm - t.totalMs,
+        fim: t.fimEm,
+        min: Math.round(t.totalMs / 60000),
+        projId: s.alvo ? s.alvo.projId : "",
+        projeto: s.alvo ? s.alvo.nome : ""
+      }]).slice(-500);
+      prox = ciclo >= s.cfg.ciclos ? "longa" : "curta";
+    } else {
+      prox = "foco";
+      if (t.fase === "longa") ciclo = 0;
+    }
+    const nt = pomoTimerNovo(s.cfg, prox, ciclo);
+    const auto = !atrasado && (prox === "foco" ? s.cfg.autoFoco : s.cfg.autoPausa);
+    if (auto) {
+      nt.rodando = true;
+      nt.fimEm = agora + nt.totalMs;
+      nt.inicioEm = prox === "foco" ? agora : 0;
+    }
+    set({ ...s, sessoes, timer: nt });
+    const msg = t.fase === "foco"
+      ? "🍅 Foco concluído! " + POMO_FASES[prox].emoji + " " + POMO_FASES[prox].nome + (auto ? " começou" : " quando quiser")
+      : POMO_FASES[t.fase].emoji + " Pausa acabou" + (auto ? " — foco rodando" : ". Bora focar?");
+    if (!atrasado) {
+      if (s.cfg.som) pomoSom();
+      try { navigator.vibrate && navigator.vibrate([180, 90, 180]); } catch (e) {}
+      pomoNotificar(msg);
+    }
+    avisarRef.current && avisarRef.current(atrasado && t.fase === "foco" ? "🍅 Um foco terminou enquanto o app estava fechado" : msg);
+  }
+
+  // dispara o fim da fase no horário certo (e confere de novo ao voltar pro app)
+  useEffect(() => {
+    const t = st.timer;
+    if (!t.rodando) return;
+    const id = setTimeout(concluirFase, Math.max(0, t.fimEm - Date.now()) + 30);
+    const vis = () => { if (!document.hidden) concluirFase(); };
+    document.addEventListener("visibilitychange", vis);
+    return () => { clearTimeout(id); document.removeEventListener("visibilitychange", vis); };
+  }, [st.timer.rodando, st.timer.fimEm]);
+
+  // contagem no título da aba (sem re-renderizar o app)
+  useEffect(() => {
+    const t = st.timer;
+    if (!t.rodando) { document.title = "LIFE Dashboard"; return; }
+    const f = () => { document.title = fmtPomo(t.fimEm - Date.now()) + " · " + POMO_FASES[t.fase].nome; };
+    f();
+    const id = setInterval(f, 1000);
+    return () => { clearInterval(id); document.title = "LIFE Dashboard"; };
+  }, [st.timer.rodando, st.timer.fimEm, st.timer.fase]);
+
+  // mantém a tela acesa enquanto roda (se o navegador deixar)
+  useEffect(() => {
+    if (!st.timer.rodando || !st.cfg.telaAcesa || !("wakeLock" in navigator)) return;
+    let lock = null, vivo = true;
+    const pedir = () => {
+      if (document.hidden) return;
+      navigator.wakeLock.request("screen").then(l => { if (!vivo) l.release().catch(() => {}); else lock = l; }).catch(() => {});
+    };
+    pedir();
+    const vis = () => { if (!document.hidden && (!lock || lock.released)) pedir(); };
+    document.addEventListener("visibilitychange", vis);
+    return () => {
+      vivo = false;
+      document.removeEventListener("visibilitychange", vis);
+      if (lock) lock.release().catch(() => {});
+    };
+  }, [st.timer.rodando, st.cfg.telaAcesa]);
+
+  const acoes = {
+    iniciar() {
+      pomoDesbloquearSom();
+      pomoPedirNotif();
+      set(s => {
+        const t = s.timer;
+        if (t.rodando) return s;
+        const agora = Date.now();
+        return { ...s, timer: { ...t, rodando: true, fimEm: agora + t.restanteMs, inicioEm: t.inicioEm || (t.fase === "foco" ? agora : 0) } };
+      });
+    },
+    pausar() {
+      set(s => {
+        const t = s.timer;
+        if (!t.rodando) return s;
+        return { ...s, timer: { ...t, rodando: false, restanteMs: Math.max(0, t.fimEm - Date.now()), fimEm: 0 } };
+      });
+    },
+    reiniciar() {
+      set(s => ({ ...s, timer: pomoTimerNovo(s.cfg, s.timer.fase, s.timer.ciclo) }));
+    },
+    // pular NÃO conta o foco: só avança para a próxima fase, parada
+    pular() {
+      set(s => {
+        const t = s.timer;
+        if (t.fase === "foco") return { ...s, timer: pomoTimerNovo(s.cfg, t.ciclo + 1 >= s.cfg.ciclos ? "longa" : "curta", t.ciclo) };
+        return { ...s, timer: pomoTimerNovo(s.cfg, "foco", t.fase === "longa" ? 0 : t.ciclo) };
+      });
+    },
+    escolherFase(f) {
+      set(s => {
+        if (s.timer.fase === f && !pomoMexido(s.timer)) return s;
+        return { ...s, timer: pomoTimerNovo(s.cfg, f, s.timer.fase === "longa" && f === "foco" ? 0 : s.timer.ciclo) };
+      });
+    },
+    setCfg(patch) {
+      set(s => {
+        const cfg = { ...s.cfg, ...patch };
+        ["foco", "curta", "longa", "ciclos"].forEach(k => { cfg[k] = pomoClamp(k, cfg[k]); });
+        const t = s.timer;
+        // fase ainda não começada pega o tempo novo na hora; em andamento, só na próxima
+        const nt = pomoMexido(t) ? t : { ...t, restanteMs: pomoDur(cfg, t.fase), totalMs: pomoDur(cfg, t.fase) };
+        return { ...s, cfg, timer: nt };
+      });
+    },
+    salvarPreset(nome) {
+      set(s => ({
+        ...s,
+        presets: s.presets.concat([{
+          id: uid(), nome: String(nome || "").trim().slice(0, 22) || "Meu tempo",
+          foco: s.cfg.foco, curta: s.cfg.curta, longa: s.cfg.longa, ciclos: s.cfg.ciclos
+        }]).slice(-8)
+      }));
+    },
+    excluirPreset(id) {
+      set(s => ({ ...s, presets: s.presets.filter(p => p.id !== id) }));
+    },
+    setAlvo(p) {
+      set(s => ({ ...s, alvo: p ? { projId: p.projId, nome: p.projeto, emoji: p.emoji || "" } : null }));
+    },
+    addNota(txt) {
+      const texto = String(txt || "").trim();
+      if (!texto) return false;
+      set(s => ({
+        ...s,
+        notas: [{
+          id: uid(), texto, em: Date.now(), vista: false, vistaEm: 0,
+          duranteFoco: s.timer.rodando && s.timer.fase === "foco",
+          projeto: s.alvo ? s.alvo.nome : ""
+        }].concat(s.notas).slice(0, 300)
+      }));
+      return true;
+    },
+    marcarNota(id) {
+      set(s => ({ ...s, notas: s.notas.map(n => n.id === id ? { ...n, vista: !n.vista, vistaEm: n.vista ? 0 : Date.now() } : n) }));
+    },
+    excluirNota(id) {
+      set(s => ({ ...s, notas: s.notas.filter(n => n.id !== id) }));
+    },
+    limparVistas() {
+      set(s => ({ ...s, notas: s.notas.filter(n => !n.vista) }));
+    }
+  };
+  return { ...st, ...acoes, ativo: pomoMexido(st.timer), pendentes: st.notas.filter(n => !n.vista).length };
+}
+
+// re-render só de quem mostra o relógio (o App inteiro não fica piscando)
+function usePomoTick(ativo) {
+  const [, setN] = useState(0);
+  useEffect(() => {
+    if (!ativo) return;
+    const id = setInterval(() => setN(n => n + 1), 250);
+    return () => clearInterval(id);
+  }, [ativo]);
+}
+
+const fmtHoraNota = ms => {
+  const d = new Date(ms);
+  const hm = String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+  return isoLocal(d) === todayISO() ? "hoje " + hm : String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0") + " " + hm;
+};
+
+function PomoStepper({ rotulo, valor, passo, campo, onMuda, sufixo }) {
+  const [txt, setTxt] = useState(String(valor));
+  useEffect(() => { setTxt(String(valor)); }, [valor]);
+  const confirmar = v => { const n = pomoClamp(campo, v); setTxt(String(n)); if (n !== valor) onMuda(n); };
+  const somar = d => {
+    // botões andam no passo, mas encaixam no múltiplo (23 +5 = 25)
+    const n = d > 0 ? Math.floor(valor / passo) * passo + passo : Math.ceil(valor / passo) * passo - passo;
+    confirmar(n);
+  };
+  return ce("div", null,
+    ce("label", null, rotulo),
+    ce("div", { className: "pomo-step" },
+      ce("button", { type: "button", onClick: () => somar(-1), "aria-label": "Diminuir " + rotulo }, "−"),
+      ce("input", {
+        type: "number", inputMode: "numeric", min: POMO_LIM[campo][0], max: POMO_LIM[campo][1], value: txt,
+        "aria-label": rotulo,
+        onChange: e => setTxt(e.target.value),
+        onBlur: () => confirmar(txt),
+        onKeyDown: e => { if (e.key === "Enter") e.target.blur(); }
+      }),
+      ce("button", { type: "button", onClick: () => somar(1), "aria-label": "Aumentar " + rotulo }, "+")),
+    sufixo && ce("div", { style: { fontSize: 11, color: "var(--text-3)", marginTop: 4 } }, sufixo));
+}
+
+function PomoSwitch({ on, onClick, rotulo }) {
+  return ce("button", { type: "button", className: "loja-switch" + (on ? " on" : ""), onClick, role: "switch", "aria-checked": !!on, "aria-label": rotulo }, ce("span"));
+}
+
+function PomodoroView({ pomo, alvos }) {
+  const t = pomo.timer, fase = POMO_FASES[t.fase], cfg = pomo.cfg;
+  usePomoTick(t.rodando);
+  const restante = pomoRestante(t);
+  const prog = t.totalMs ? Math.min(1, Math.max(0, 1 - restante / t.totalMs)) : 0;
+  const mexido = pomoMexido(t);
+  const [confirma, setConfirma] = useState(null); // "reiniciar" | "pular" | "fase:x"
+  const [nota, setNota] = useState("");
+  const [verMesmo, setVerMesmo] = useState(false);
+  const [verVistas, setVerVistas] = useState(false);
+  const [ajustes, setAjustes] = useState(false);
+  const [nomePreset, setNomePreset] = useState(null); // null = fechado
+  const pref = useRef(pomo);
+  pref.current = pomo;
+
+  useEffect(() => {
+    if (!confirma) return;
+    const id = setTimeout(() => setConfirma(null), 3000);
+    return () => clearTimeout(id);
+  }, [confirma]);
+  // a caixinha volta a ficar trancada a cada foco novo
+  useEffect(() => { if (t.fase !== "foco") setVerMesmo(false); }, [t.fase]);
+
+  // espaço = começar/pausar (no computador)
+  useEffect(() => {
+    const k = e => {
+      if (e.code !== "Space" || e.repeat) return;
+      const alvo = e.target;
+      if (alvo && (/^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(alvo.tagName) || alvo.isContentEditable)) return;
+      e.preventDefault();
+      const p = pref.current;
+      p.timer.rodando ? p.pausar() : p.iniciar();
+    };
+    window.addEventListener("keydown", k);
+    return () => window.removeEventListener("keydown", k);
+  }, []);
+
+  // ações que jogam fora tempo de foco pedem um segundo toque
+  const perigoso = t.fase === "foco" && mexido;
+  const comConfirma = (chave, fn) => () => {
+    if (!perigoso || confirma === chave) { setConfirma(null); fn(); }
+    else setConfirma(chave);
+  };
+  const dicas = {
+    reiniciar: "toque de novo para zerar este foco",
+    pular: "toque de novo para pular — este foco não conta"
+  };
+  const dica = confirma ? (confirma.indexOf("fase:") === 0 ? "toque de novo para trocar — este foco não conta" : dicas[confirma]) : "";
+
+  const guardar = () => { if (pomo.addNota(nota)) setNota(""); };
+  const trancada = t.rodando && t.fase === "foco" && !verMesmo;
+  const pendentes = pomo.notas.filter(n => !n.vista);
+  const vistas = pomo.notas.filter(n => n.vista);
+
+  // números do dia e da semana
+  const hoje = todayISO();
+  const doDia = pomo.sessoes.filter(s => s.dia === hoje);
+  const minHoje = doDia.reduce((a, s) => a + (s.min || 0), 0);
+  const segunda = chaveSemanaISO(hoje);
+  const semana = DIAS_MINI.map((rot, i) => {
+    const dia = somaDias(segunda, i);
+    return { rot, dia, n: pomo.sessoes.filter(s => s.dia === dia).length };
+  });
+  const maxSem = Math.max(1, ...semana.map(d => d.n));
+
+  const C = 2 * Math.PI * 46;
+  const presetAtivo = [...POMO_PRESETS, ...pomo.presets].find(p =>
+    p.foco === cfg.foco && p.curta === cfg.curta && p.longa === cfg.longa && p.ciclos === cfg.ciclos);
+  const alvoSel = pomo.alvo ? pomo.alvo.projId : "";
+  const projs = alvos.filter(p => p.tipo !== "Rotina"), rots = alvos.filter(p => p.tipo === "Rotina");
+  const alvoSumiu = alvoSel && !alvos.some(p => p.projId === alvoSel);
+
+  const notaEl = n => ce("div", { key: n.id, className: "pomo-nota" + (n.vista ? " vista" : "") },
+    ce("button", {
+      className: "pomo-check" + (n.vista ? " on" : ""), onClick: () => pomo.marcarNota(n.id),
+      title: n.vista ? "voltar para pendentes" : "já vi / resolvi", "aria-label": n.vista ? "Desmarcar ideia" : "Marcar ideia como vista"
+    }, n.vista && ce("svg", { width: 13, height: 13, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 3.2, strokeLinecap: "round", strokeLinejoin: "round" }, ce("path", { d: "M5 12.5l4.5 4.5L19 7.5" }))),
+    ce("div", { style: { flex: 1, minWidth: 0 } },
+      ce("div", { className: "pomo-nota-txt" }, n.texto),
+      ce("div", { className: "pomo-nota-meta" }, [fmtHoraNota(n.em), n.duranteFoco ? "durante o foco" : "", n.projeto].filter(Boolean).join(" · "))),
+    ce("button", { className: "loja-mini", title: "apagar", "aria-label": "Apagar ideia", onClick: () => pomo.excluirNota(n.id) }, svgIcone("x", 15)));
+
+  return ce("div", { className: "pomo fade", style: { "--pc": fase.cor } },
+    /* ---- relógio ---- */
+    ce("div", { className: "pomo-card" },
+      ce("div", { className: "pomo-fases", role: "tablist" },
+        Object.values(POMO_FASES).map(f => ce("button", {
+          key: f.id, role: "tab", "aria-selected": t.fase === f.id,
+          className: "pomo-fase" + (t.fase === f.id ? " on" : ""),
+          style: { "--pc": f.cor },
+          onClick: t.fase === f.id ? undefined : comConfirma("fase:" + f.id, () => pomo.escolherFase(f.id))
+        }, f.emoji + " " + f.curto))),
+      ce("div", { className: "pomo-ring" },
+        ce("svg", { viewBox: "0 0 100 100", "aria-hidden": true },
+          ce("circle", { cx: 50, cy: 50, r: 46, fill: "none", stroke: "var(--border-strong)", strokeWidth: 2.5 }),
+          ce("circle", {
+            className: "arco", cx: 50, cy: 50, r: 46, fill: "none", stroke: fase.cor, strokeWidth: 3.5, strokeLinecap: "round",
+            strokeDasharray: C, strokeDashoffset: C * (1 - prog), style: { opacity: prog > 0 ? 1 : 0 }
+          })),
+        ce("div", { className: "pomo-centro" },
+          ce("div", { className: "pomo-tempo", role: "timer", "aria-live": "off" }, fmtPomo(restante)),
+          ce("div", { className: "pomo-sub" }, t.rodando ? fase.nome : mexido ? "pausado" : fase.nome),
+          ce("div", { className: "pomo-ciclos", title: "focos até a pausa longa" },
+            Array.from({ length: cfg.ciclos }).map((_, i) => ce("span", {
+              key: i,
+              className: i < t.ciclo || t.fase === "longa" ? "on" : i === t.ciclo && t.fase === "foco" && t.rodando ? "agora" : ""
+            }))))),
+      ce("div", { className: "pomo-ctrl" },
+        ce("button", {
+          className: "pomo-ic" + (confirma === "reiniciar" ? " alerta" : ""), disabled: !mexido,
+          title: "Reiniciar esta fase", "aria-label": "Reiniciar esta fase",
+          onClick: comConfirma("reiniciar", () => pomo.reiniciar())
+        }, ce("svg", { width: 19, height: 19, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2.2, strokeLinecap: "round", strokeLinejoin: "round" },
+          ce("path", { d: "M4 12a8 8 0 1 0 2.4-5.7" }), ce("path", { d: "M4 4v4.5h4.5" }))),
+        ce("button", {
+          className: "pomo-play" + (t.rodando ? " rodando" : ""),
+          onClick: () => t.rodando ? pomo.pausar() : pomo.iniciar()
+        }, ce("svg", { width: 17, height: 17, viewBox: "0 0 24 24", fill: "currentColor", "aria-hidden": true },
+          t.rodando ? [ce("rect", { key: 1, x: 6, y: 5, width: 4, height: 14, rx: 1.2 }), ce("rect", { key: 2, x: 14, y: 5, width: 4, height: 14, rx: 1.2 })]
+            : ce("path", { d: "M7 4.8v14.4a1 1 0 0 0 1.5.86l11.6-7.2a1 1 0 0 0 0-1.72L8.5 3.94A1 1 0 0 0 7 4.8z" })),
+          t.rodando ? "Pausar" : mexido ? "Continuar" : t.fase === "foco" ? "Começar foco" : "Começar pausa"),
+        ce("button", {
+          className: "pomo-ic" + (confirma === "pular" ? " alerta" : ""),
+          title: t.fase === "foco" ? "Pular para a pausa (não conta)" : "Pular a pausa", "aria-label": "Pular fase",
+          onClick: comConfirma("pular", () => pomo.pular())
+        }, ce("svg", { width: 19, height: 19, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2.2, strokeLinecap: "round", strokeLinejoin: "round" },
+          ce("path", { d: "M6 5l9 7-9 7z" }), ce("path", { d: "M18 5v14" })))),
+      ce("div", { className: "pomo-dica", "aria-live": "polite" }, dica),
+      t.fase === "foco" && alvos.length > 0 && ce("div", { className: "pomo-alvo" },
+        ce("span", { style: { fontSize: 12, color: "var(--text-3)", flex: "none" } }, "Focando em"),
+        ce("select", {
+          value: alvoSumiu ? "" : alvoSel,
+          onChange: e => pomo.setAlvo(alvos.find(p => p.projId === e.target.value) || null)
+        },
+          ce("option", { value: "" }, "— nada específico —"),
+          projs.length > 0 && ce("optgroup", { label: "Projetos" }, projs.map(p => ce("option", { key: p.projId, value: p.projId }, (p.emoji ? p.emoji + " " : "") + p.projeto))),
+          rots.length > 0 && ce("optgroup", { label: "Rotinas" }, rots.map(p => ce("option", { key: p.projId, value: p.projId }, (p.emoji ? p.emoji + " " : "") + p.projeto)))))),
+
+    /* ---- caixinha de ideias ---- */
+    ce("div", { className: "pomo-card" },
+      ce("div", { className: "pomo-h", style: { justifyContent: "space-between" } },
+        ce("span", null, "💡 Caixinha de ideias"),
+        pendentes.length > 0 && ce("span", { style: { color: "var(--lime)", letterSpacing: 0, textTransform: "none", fontSize: 12 } }, pendentes.length + " pra ver")),
+      ce("div", { style: { fontSize: 12.5, color: "var(--text-2)", marginTop: 6, lineHeight: 1.45 } },
+        "Lembrou de algo no meio do foco? Joga aqui e volta pro que estava fazendo."),
+      ce("div", { className: "pomo-nota-in" },
+        ce("textarea", {
+          rows: 1, value: nota, placeholder: "ex.: responder o aluno X", maxLength: 600,
+          onChange: e => setNota(e.target.value),
+          onKeyDown: e => { if (e.key === "Enter" && !e.shiftKey && !(e.nativeEvent && e.nativeEvent.isComposing)) { e.preventDefault(); guardar(); } }
+        }),
+        ce("button", { className: "btn btn-primary", onClick: guardar, disabled: !nota.trim() }, "Guardar")),
+      trancada && pendentes.length > 0
+        ? ce("div", { className: "pomo-cofre" },
+            ce("span", null, "🔒 " + pendentes.length + (pendentes.length === 1 ? " ideia guardada" : " ideias guardadas") + " — abre na pausa"),
+            ce("button", { className: "loja-link", onClick: () => setVerMesmo(true) }, "ver agora"))
+        : pendentes.length > 0 && ce("div", { style: { marginTop: 8 } }, pendentes.map(notaEl)),
+      !trancada && pendentes.length === 0 && vistas.length === 0 && ce("div", { style: { fontSize: 12, color: "var(--text-3)", marginTop: 12 } }, "Nada guardado ainda."),
+      vistas.length > 0 && !trancada && ce("div", { style: { marginTop: 10 } },
+        ce("div", { className: "row", style: { justifyContent: "space-between" } },
+          ce("button", { className: "loja-link", style: { color: "var(--text-3)" }, onClick: () => setVerVistas(!verVistas) },
+            (verVistas ? "▾ " : "▸ ") + "Vistas (" + vistas.length + ")"),
+          verVistas && ce("button", { className: "loja-link", style: { color: "var(--text-3)" }, onClick: () => pomo.limparVistas() }, "limpar vistas")),
+        verVistas && ce("div", { style: { marginTop: 4 } }, vistas.map(notaEl)))),
+
+    /* ---- hoje / semana ---- */
+    ce("div", { className: "pomo-card" },
+      ce("div", { className: "pomo-h", style: { justifyContent: "space-between" } },
+        ce("span", null, "Hoje"),
+        ce("span", { style: { letterSpacing: 0, textTransform: "none", fontSize: 12, color: "var(--text-2)" } },
+          doDia.length ? "🍅 " + doDia.length + " · " + (minHoje >= 60 ? Math.floor(minHoje / 60) + "h" + (minHoje % 60 ? String(minHoje % 60).padStart(2, "0") : "") : minHoje + " min") + " de foco" : "nenhum foco ainda")),
+      ce("div", { className: "pomo-semana", title: "focos concluídos por dia nesta semana" },
+        semana.map(d => ce("div", { key: d.dia, title: d.n + (d.n === 1 ? " foco" : " focos") },
+          ce("i", { className: d.dia === hoje ? "hoje" : "", style: { height: Math.max(4, Math.round(d.n / maxSem * 46)) } }),
+          ce("span", { style: d.dia === hoje ? { color: "var(--lime)", fontWeight: 700 } : null }, d.rot))))),
+
+    /* ---- ajustes ---- */
+    ce("div", { className: "pomo-card" },
+      ce("button", {
+        className: "loja-link", onClick: () => setAjustes(!ajustes),
+        style: { width: "100%", display: "flex", justifyContent: "space-between", alignItems: "center", color: "var(--text)" }
+      },
+        ce("span", { className: "pomo-h", style: { color: "#84978a" } }, "⚙️ Ajustar tempos"),
+        ce("span", { style: { fontSize: 12, color: "var(--text-3)", fontWeight: 500 } },
+          cfg.foco + "/" + cfg.curta + "/" + cfg.longa + " · " + cfg.ciclos + "x " + (ajustes ? "▾" : "▸"))),
+      ajustes && ce("div", { className: "fade" },
+        ce("div", { className: "hscroll", style: { gap: 8, marginTop: 14, paddingBottom: 2 } },
+          POMO_PRESETS.concat(pomo.presets).map(p => ce("button", {
+            key: p.id, className: "pomo-chip" + (presetAtivo && presetAtivo.id === p.id ? " on" : ""),
+            onClick: () => pomo.setCfg({ foco: p.foco, curta: p.curta, longa: p.longa, ciclos: p.ciclos })
+          },
+            p.nome, ce("small", null, p.foco + "/" + p.curta),
+            !POMO_PRESETS.includes(p) && ce("span", {
+              className: "x", role: "button", title: "apagar este tempo", "aria-label": "Apagar " + p.nome,
+              onClick: e => { e.stopPropagation(); pomo.excluirPreset(p.id); }
+            }, svgIcone("x", 12))))),
+        ce("div", { className: "pomo-grid" },
+          ce(PomoStepper, { rotulo: "Foco (min)", campo: "foco", valor: cfg.foco, passo: 5, onMuda: v => pomo.setCfg({ foco: v }) }),
+          ce(PomoStepper, { rotulo: "Pausa curta (min)", campo: "curta", valor: cfg.curta, passo: 1, onMuda: v => pomo.setCfg({ curta: v }) }),
+          ce(PomoStepper, { rotulo: "Pausa longa (min)", campo: "longa", valor: cfg.longa, passo: 5, onMuda: v => pomo.setCfg({ longa: v }) }),
+          ce(PomoStepper, { rotulo: "Focos até a longa", campo: "ciclos", valor: cfg.ciclos, passo: 1, onMuda: v => pomo.setCfg({ ciclos: v }) })),
+        mexido && ce("div", { style: { fontSize: 11.5, color: "var(--text-3)", marginTop: 10 } }, "A fase em andamento segue com o tempo antigo; o novo vale a partir da próxima."),
+        !presetAtivo && (nomePreset === null
+          ? ce("button", { className: "loja-link", style: { marginTop: 12 }, onClick: () => setNomePreset("") }, "＋ Salvar estes tempos")
+          : ce("div", { className: "row", style: { gap: 8, marginTop: 12 } },
+              ce("input", {
+                autoFocus: true, value: nomePreset, placeholder: "nome (ex.: Estudo)", maxLength: 22,
+                onChange: e => setNomePreset(e.target.value),
+                onKeyDown: e => { if (e.key === "Enter") { pomo.salvarPreset(nomePreset); setNomePreset(null); } if (e.key === "Escape") setNomePreset(null); }
+              }),
+              ce("button", { className: "btn btn-primary", style: { flex: "none" }, onClick: () => { pomo.salvarPreset(nomePreset); setNomePreset(null); } }, "Salvar"),
+              ce("button", { className: "btn btn-ghost", style: { flex: "none" }, onClick: () => setNomePreset(null) }, "✕"))),
+        ce("div", { style: { marginTop: 14 } },
+          ce("div", { className: "pomo-toggle" },
+            ce("span", null, "Começar a pausa sozinho", ce("small", null, "quando o foco acaba")),
+            ce(PomoSwitch, { on: cfg.autoPausa, rotulo: "Começar a pausa sozinho", onClick: () => pomo.setCfg({ autoPausa: !cfg.autoPausa }) })),
+          ce("div", { className: "pomo-toggle" },
+            ce("span", null, "Começar o foco sozinho", ce("small", null, "quando a pausa acaba")),
+            ce(PomoSwitch, { on: cfg.autoFoco, rotulo: "Começar o foco sozinho", onClick: () => pomo.setCfg({ autoFoco: !cfg.autoFoco }) })),
+          ce("div", { className: "pomo-toggle" },
+            ce("span", null, "Som ao terminar"),
+            ce(PomoSwitch, {
+              on: cfg.som, rotulo: "Som ao terminar",
+              onClick: () => { const on = !cfg.som; pomo.setCfg({ som: on }); if (on) pomoSom(); }
+            })),
+          typeof navigator !== "undefined" && "wakeLock" in navigator && ce("div", { className: "pomo-toggle" },
+            ce("span", null, "Manter a tela acesa", ce("small", null, "enquanto o timer roda")),
+            ce(PomoSwitch, { on: cfg.telaAcesa, rotulo: "Manter a tela acesa", onClick: () => pomo.setCfg({ telaAcesa: !cfg.telaAcesa }) }))),
+        ce("div", { style: { fontSize: 11.5, color: "var(--text-3)", marginTop: 10, lineHeight: 1.5 } },
+          "No computador, a barra de espaço começa e pausa. Pular ou trocar de fase no meio do foco não conta como foco."))));
+}
+
+/* pílula flutuante: o timer continua visível nas outras abas */
+function PomoPill({ pomo, onAbrir, onNota }) {
+  const t = pomo.timer, fase = POMO_FASES[t.fase];
+  usePomoTick(t.rodando);
+  return ce("div", { className: "pomo-pill", style: { "--pc": fase.cor } },
+    ce("button", { onClick: onAbrir, title: "Abrir o Pomodoro", "aria-label": "Abrir o Pomodoro" },
+      ce("span", null, fase.emoji),
+      ce("span", null, fmtPomo(pomoRestante(t))),
+      !t.rodando && ce("span", { className: "pausado" }, "pausado")),
+    ce("button", { onClick: onNota, title: "Guardar uma ideia", "aria-label": "Guardar uma ideia" }, "💡"));
+}
+
+function PomoNotaRapida({ onSalvar, onClose }) {
+  const [txt, setTxt] = useState("");
+  const salvar = () => { if (onSalvar(txt)) onClose(); };
+  useEffect(() => {
+    const k = e => { if (e.key === "Escape") onClose(); };
+    window.addEventListener("keydown", k);
+    return () => window.removeEventListener("keydown", k);
+  }, []);
+  return ce("div", { className: "modal-bg", onClick: onClose },
+    ce("div", { className: "modal fade", onClick: e => e.stopPropagation() },
+      ce("div", { className: "pomo-h" }, "💡 Guardar ideia"),
+      ce("div", { style: { fontSize: 12.5, color: "var(--text-2)", margin: "6px 0 12px", lineHeight: 1.45 } },
+        "Anota e volta pro foco. Ela fica na caixinha do Pomodoro."),
+      ce("textarea", {
+        autoFocus: true, rows: 3, value: txt, maxLength: 600, placeholder: "o que passou pela cabeça?",
+        onChange: e => setTxt(e.target.value),
+        onKeyDown: e => { if (e.key === "Enter" && !e.shiftKey && !(e.nativeEvent && e.nativeEvent.isComposing)) { e.preventDefault(); salvar(); } }
+      }),
+      ce("div", { className: "row", style: { justifyContent: "flex-end", gap: 8, marginTop: 12 } },
+        ce("button", { className: "btn", onClick: onClose }, "Cancelar"),
+        ce("button", { className: "btn btn-primary", onClick: salvar, disabled: !txt.trim() }, "Guardar"))));
+}
+
 
 ReactDOM.createRoot(document.getElementById("root")).render(/*#__PURE__*/React.createElement(App, null));
 </script>
