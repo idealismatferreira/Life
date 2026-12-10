@@ -185,6 +185,56 @@
   .pomo-pill button:hover{background:var(--card-hover);}
   .pomo-pill button + button{border-left:1px solid var(--border-strong);padding:0 14px;font-size:17px;}
   .pomo-pill .pausado{font-size:11px;color:var(--text-3);font-weight:500;}
+  /* ---- floresta 🌳 ---- */
+  .fl{margin:18px 0 4px;background:var(--card);border:1px solid var(--border-strong);border-radius:18px;padding:14px 10px 12px;}
+  .fl-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 4px;}
+  .fl-tit{font-size:15px;font-weight:700;letter-spacing:-.01em;}
+  .fl-sub{font-size:11.5px;color:var(--text-3);margin-top:2px;}
+  .fl-nav{display:flex;align-items:center;gap:6px;}
+  .fl-nav button{font-family:inherit;min-width:34px;height:34px;padding:0 10px;border-radius:17px;border:1px solid var(--border-strong);background:var(--bg-elev);color:var(--text-2);font-size:16px;cursor:pointer;}
+  .fl-nav button.hoje{font-size:12px;font-weight:600;color:var(--lime);border-color:var(--lime-dim);}
+  .fl-nav button[disabled]{opacity:.3;cursor:default;}
+  .fl-ilha{margin-top:4px;touch-action:pan-y;user-select:none;-webkit-user-select:none;}
+  .fl-ilha svg{display:block;width:100%;height:auto;margin:0 auto;}
+  .fl-ilha [data-r]{cursor:pointer;transition:opacity .2s;}
+  .fl-lab{font-size:12px;font-weight:600;fill:var(--text-2);font-family:'Sora',system-ui,sans-serif;}
+  .fl-lab.on{fill:var(--lime);}
+  .fl-veu{fill:var(--card);opacity:.66;pointer-events:none;}
+  .fl-dia{font-size:11px;fill:var(--text-3);font-family:'Sora',system-ui,sans-serif;}
+  .fl-dia.hoje{fill:var(--lime);font-weight:700;}
+  .fl-tag{fill:var(--bg-elev2);stroke:var(--border-strong);stroke-width:1;}
+  .fl-tag-t{font-size:11px;font-weight:600;fill:var(--text);font-family:'Sora',system-ui,sans-serif;}
+  .fl-det{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--text-2);min-height:34px;margin-top:6px;padding:0 4px;line-height:1.4;}
+  .fl-vazio{font-size:13px;color:var(--text-3);padding:26px 8px;text-align:center;line-height:1.5;}
+  .fl-leg{display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:8px;padding:0 4px;font-size:10.5px;color:var(--text-3);}
+  .fl-leg > span{display:inline-flex;align-items:center;gap:2px;}
+  .fl-grow{transform-box:fill-box;transform-origin:50% 100%;animation:fl-grow .6s cubic-bezier(.3,1.5,.5,1);}
+  @keyframes fl-grow{from{transform:scale(.3);opacity:.35;}to{transform:scale(1);opacity:1;}}
+  .fl-toast-arv{display:flex;flex:none;margin:-6px -2px -6px -8px;}
+  .fl-esp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px;}
+  .fl-esp-c{font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px 10px;border-radius:14px;border:1px solid var(--border-strong);background:var(--bg-elev2);color:var(--text);cursor:pointer;}
+  .fl-esp-c:hover{border-color:var(--lime-dim);}
+  .fl-esp-c.on{border-color:var(--lime);background:var(--lime-soft);}
+  .fl-esp-c[disabled]{cursor:default;opacity:.75;}
+  .fl-esp-n{font-size:12px;font-weight:600;text-align:center;}
+  .fl-esp-s{font-size:10.5px;color:var(--text-3);}
+  .fl-esp-c.on .fl-esp-s{color:var(--lime);font-weight:600;}
+  /* ---- pomodoro: atalhos de tempo e tarefa vinculada ---- */
+  .pomo-rapidos{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:14px;}
+  .pomo-rapidos input{width:70px;height:34px;padding:4px 8px;text-align:center;border-radius:17px;}
+  .pomo-tarefa{font-family:inherit;width:100%;display:flex;align-items:center;gap:10px;margin-top:14px;padding:10px 12px;border-radius:12px;border:1px dashed var(--border-strong);background:var(--bg-elev);color:var(--text);cursor:pointer;text-align:left;}
+  .pomo-tarefa:hover{border-color:var(--lime-dim);}
+  .pomo-tarefa.on{border-style:solid;border-color:#7fd85855;}
+  .pomo-tarefa .rot{font-size:11px;color:var(--text-3);display:block;}
+  .pomo-tarefa .nm{font-size:13.5px;font-weight:600;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .pomo-tlinha{font-family:inherit;width:100%;display:flex;align-items:center;gap:10px;padding:10px 8px;border:0;border-top:1px solid var(--border);background:transparent;color:var(--text);cursor:pointer;text-align:left;border-radius:0;}
+  .pomo-tlinha:hover{background:var(--card-hover);}
+  .pomo-tlinha.on{background:var(--lime-soft);}
+  .pomo-tlinha.feita .nm{color:var(--done-text);}
+  .pomo-tlinha .nm{font-size:14px;font-weight:600;display:block;}
+  .pomo-tlinha .sb{font-size:11.5px;color:var(--text-3);display:block;margin-top:1px;}
+  .pomo-tdia{display:flex;align-items:center;justify-content:space-between;margin:14px 0 6px;}
+  .pomo-tdia button{font-family:inherit;width:34px;height:34px;border-radius:17px;border:1px solid var(--border-strong);background:var(--bg-elev2);color:var(--text-2);font-size:16px;cursor:pointer;}
 </style>
 </head>
 <body>
@@ -506,6 +556,9 @@ const {
 // Cole aqui a URL do seu Web App após publicar o Code.gs (Implantar > App da Web)
 const API_URL = "https://script.google.com/macros/s/AKfycbzsG1dCXRXn-JSNAjFTA-oDwyI_RK5CPhx0TLXhzjHusrVAgEXD2X8nVRqBNqNAUk49/exec"; // ex: "https://script.google.com/macros/s/AKfy.../exec"
 const LS_KEY = "life_dashboard_v1";
+// Rotinas ficaram de fora do app (dez/2026). Os dados continuam no Sheets: true -> false traz tudo de volta.
+const OCULTAR_ROTINAS = true;
+const SEM_ROTINAS = [];
 const CATEGORIAS = [{
   nome: "Lazer e Música",
   emoji: "🎻"
@@ -1514,15 +1567,18 @@ function resetRotinas(list) {
   const projetos = useMemo(() => projects.filter(p => p.tipo === "Projeto"), [projects]);
   const rotinas = useMemo(() => projects.filter(p => p.tipo === "Rotina"), [projects]);
   const pausas = useMemo(() => pausasDe(carteira), [carteira]);
+  const rotinasVis = OCULTAR_ROTINAS ? SEM_ROTINAS : rotinas;
+  // base da Floresta: derivada do Log/Agenda + focos do Pomodoro
+  const florCtx = useMemo(() => ctxFloresta(projetos, agenda, log, pausas, pomo.sessoes), [projetos, agenda, log, pausas, pomo.sessoes]);
   const saldo = useMemo(() => saldoGemas(log, carteira), [log, carteira]);
   const liberado = liberadoAte(carteira, agora);
   const cotar = (p, dia) => cotarPassada(p, log, carteira, dia || todayISO(), pausas);
-  function avisarGemas(cot, bonus) {
+  function avisarGemas(cot, bonus, arv) {
     let txt = cot.gemas > 0 ? "+" + cot.gemas + " 💎" : "0 💎";
     if (cot.gemas > 0 && cot.mult > 1 && !cot.motivo) txt += " · resgate de projeto em falta";
     if (cot.motivo) txt += " · " + cot.motivo;
     if (bonus > 0) txt += " · +" + bonus + " bônus de etapa";
-    setToast({ txt, id: uid() });
+    setToast({ txt, id: uid(), arv: arv || null }); // arv: a árvore do projeto cresce dentro do aviso
   }
   const favoritos = useMemo(() => projetos.filter(p => p.favorito), [projetos]);
   const porCategoria = useMemo(() => {
@@ -1664,7 +1720,7 @@ function resetRotinas(list) {
       bonus,
       ...(agendaId ? { agendaId } : {})
     }]);
-    avisarGemas(cot, bonus);
+    avisarGemas(cot, bonus, { p: target, dia, agendaId: agendaId || "" });
     if (fechou) setAviso({
       projId: target.projId,
       projeto: target.projeto,
@@ -2108,7 +2164,7 @@ function resetRotinas(list) {
   }), sidebar && ReactDOM.createPortal(/*#__PURE__*/React.createElement(SidebarFlutuante, {
     win: sidebar.win,
     projetos: projetos,
-    rotinas: rotinas,
+    rotinas: rotinasVis,
     agenda: agenda,
     log: log,
     ordemDia: ordemDia,
@@ -2126,10 +2182,12 @@ function resetRotinas(list) {
     onFechar: () => alternarSidebar()
   }), sidebar.root), view === "pomodoro" ? ce(PomodoroView, {
     pomo: pomo,
-    alvos: projetos.concat(rotinas)
+    projetos: projetos,
+    agenda: agenda,
+    log: log
   }) : view === "checkins" ? /*#__PURE__*/React.createElement(CheckinsView, {
     projetos: projetos,
-    rotinas: rotinas,
+    rotinas: rotinasVis,
     agenda: agenda,
     log: log,
     onCheckin: avancar,
@@ -2145,7 +2203,7 @@ function resetRotinas(list) {
     onResetOrdem: dia => reordenarDia(dia, null)
   }) : view === "calendario" ? /*#__PURE__*/React.createElement(CalendarioView, {
     projetos: projetos,
-    rotinas: rotinas,
+    rotinas: rotinasVis,
     agenda: agenda,
     log: log,
     onCotar: cotar,
@@ -2153,10 +2211,14 @@ function resetRotinas(list) {
     onTick: tickEntrada,
     onAbrir: abrirEntrada,
     onNovo: dia => setAgendando({ data: dia })
-  }) : view === "progresso" ? /*#__PURE__*/React.createElement(ProgressoView, {
+  }) : view === "progresso" ? ce(React.Fragment, null, ce(Floresta, {
+    projetos: projetos,
+    ctx: florCtx,
+    ordemCat: ordemCat
+  }), /*#__PURE__*/React.createElement(ProgressoView, {
     projetos: projetos,
     log: log.filter(ev => !ehAvulsoLog(ev)) // avulsos não contam como passadas
-  }) : /*#__PURE__*/React.createElement(React.Fragment, null, favoritos.length > 0 && /*#__PURE__*/React.createElement(FocusBand, {
+  })) : /*#__PURE__*/React.createElement(React.Fragment, null, favoritos.length > 0 && /*#__PURE__*/React.createElement(FocusBand, {
     favoritos: favoritos,
     onCotar: cotar
   }), /*#__PURE__*/React.createElement("div", {
@@ -2246,8 +2308,8 @@ function resetRotinas(list) {
         catLast: ci === cats.length - 1
       });
     });
-  })(), /*#__PURE__*/React.createElement(RotinasFooter, {
-    rotinas: rotinas,
+  })(), !OCULTAR_ROTINAS && /*#__PURE__*/React.createElement(RotinasFooter, {
+    rotinas: rotinasVis,
     onToggle: toggleRotina,
     onAdd: () => setEditing({
       ref: "new",
@@ -2296,12 +2358,12 @@ function resetRotinas(list) {
     key: toast.id,
     className: "fade row",
     style: {
-      position: "fixed", left: "50%", bottom: view !== "pomodoro" && pomo.ativo ? 86 : 22, transform: "translateX(-50%)", zIndex: 75,
+      position: "fixed", left: "50%", bottom: 88, transform: "translateX(-50%)", zIndex: 75, // acima do ＋ e da pílula do Pomodoro
       background: "var(--bg-elev2)", border: "1px solid var(--lime-dim)", color: "var(--lime)",
       padding: toast.desfazer ? "6px 6px 6px 16px" : "9px 16px", borderRadius: 22, fontSize: 13, fontWeight: 600,
       gap: 10, width: "max-content", maxWidth: "calc(100% - 32px)", boxShadow: "0 6px 20px #0008"
     }
-  }, /*#__PURE__*/React.createElement("span", { style: { minWidth: 0 } }, toast.txt), toast.desfazer && /*#__PURE__*/React.createElement("button", {
+  }, toast.arv && ce(FlArvoreToast, { arv: toast.arv, ctx: florCtx }), /*#__PURE__*/React.createElement("span", { style: { minWidth: 0 } }, toast.txt), toast.desfazer && /*#__PURE__*/React.createElement("button", {
     className: "btn btn-sm",
     style: { flex: "none", borderRadius: 16, fontWeight: 600 },
     onClick: toast.desfazer
@@ -2490,7 +2552,7 @@ function Header({
       overflowX: "auto",
       whiteSpace: "nowrap"
     }
-  }, tab("home", "🎯 Foco"), tab("checkins", "✅ Check-ins"), tab("pomodoro", "🍅 Pomodoro" + (pomoIdeias ? " · 💡" + pomoIdeias : "")), tab("progresso", "📊 Progresso"), tab("calendario", "🗓️ Calendário")));
+  }, tab("home", "🎯 Foco"), tab("checkins", "✅ Check-ins"), tab("pomodoro", "🍅 Pomodoro" + (pomoIdeias ? " · 💡" + pomoIdeias : "")), tab("progresso", "🌳 Progresso"), tab("calendario", "🗓️ Calendário")));
 }
 function FocusBand({
   favoritos,
@@ -5641,7 +5703,7 @@ function carregarPomo() {
     presets: Array.isArray(d.presets) ? d.presets : [],
     notas: Array.isArray(d.notas) ? d.notas : [],
     sessoes: Array.isArray(d.sessoes) ? d.sessoes : [],
-    alvo: d.alvo && d.alvo.projId ? d.alvo : null
+    alvo: d.alvo && (d.alvo.projId || d.alvo.agendaId) ? d.alvo : null
   };
 }
 
@@ -5722,8 +5784,9 @@ function usePomodoro(avisar) {
         inicio: t.inicioEm || t.fimEm - t.totalMs,
         fim: t.fimEm,
         min: Math.round(t.totalMs / 60000),
-        projId: s.alvo ? s.alvo.projId : "",
-        projeto: s.alvo ? s.alvo.nome : ""
+        projId: s.alvo ? s.alvo.projId || "" : "",
+        projeto: s.alvo ? s.alvo.nome : "",
+        agendaId: s.alvo ? s.alvo.agendaId || "" : ""
       }]).slice(-500);
       prox = ciclo >= s.cfg.ciclos ? "longa" : "curta";
     } else {
@@ -5739,7 +5802,7 @@ function usePomodoro(avisar) {
     }
     set({ ...s, sessoes, timer: nt });
     const msg = t.fase === "foco"
-      ? "🍅 Foco concluído! " + POMO_FASES[prox].emoji + " " + POMO_FASES[prox].nome + (auto ? " começou" : " quando quiser")
+      ? "🍅 Foco concluído" + (s.alvo && s.alvo.projId ? " · 🌸 " + s.alvo.nome : "") + "! " + POMO_FASES[prox].emoji + " " + POMO_FASES[prox].nome + (auto ? " começou" : " quando quiser")
       : POMO_FASES[t.fase].emoji + " Pausa acabou" + (auto ? " — foco rodando" : ". Bora focar?");
     if (!atrasado) {
       if (s.cfg.som) pomoSom();
@@ -5844,8 +5907,9 @@ function usePomodoro(avisar) {
     excluirPreset(id) {
       set(s => ({ ...s, presets: s.presets.filter(p => p.id !== id) }));
     },
-    setAlvo(p) {
-      set(s => ({ ...s, alvo: p ? { projId: p.projId, nome: p.projeto, emoji: p.emoji || "" } : null }));
+    // alvo = { key, dia, projId, nome, emoji, agendaId, etapa } vindo do seletor de tarefa
+    setAlvo(alvo) {
+      set(s => ({ ...s, alvo: alvo || null }));
     },
     addNota(txt) {
       const texto = String(txt || "").trim();
@@ -5917,7 +5981,7 @@ function PomoSwitch({ on, onClick, rotulo }) {
   return ce("button", { type: "button", className: "loja-switch" + (on ? " on" : ""), onClick, role: "switch", "aria-checked": !!on, "aria-label": rotulo }, ce("span"));
 }
 
-function PomodoroView({ pomo, alvos }) {
+function PomodoroView({ pomo, projetos, agenda, log }) {
   const t = pomo.timer, fase = POMO_FASES[t.fase], cfg = pomo.cfg;
   usePomoTick(t.rodando);
   const restante = pomoRestante(t);
@@ -5929,6 +5993,10 @@ function PomodoroView({ pomo, alvos }) {
   const [verVistas, setVerVistas] = useState(false);
   const [ajustes, setAjustes] = useState(false);
   const [nomePreset, setNomePreset] = useState(null); // null = fechado
+  const [escolhendo, setEscolhendo] = useState(false); // seletor de tarefa aberto
+  const [outro, setOutro] = useState(null); // minutos personalizados sendo digitados (null = fechado)
+  const RAPIDOS = [25, 15, 10];
+  const confirmarOutro = () => { pomo.setCfg({ foco: pomoClamp("foco", outro) }); setOutro(null); };
   const pref = useRef(pomo);
   pref.current = pomo;
 
@@ -5985,9 +6053,6 @@ function PomodoroView({ pomo, alvos }) {
   const C = 2 * Math.PI * 46;
   const presetAtivo = [...POMO_PRESETS, ...pomo.presets].find(p =>
     p.foco === cfg.foco && p.curta === cfg.curta && p.longa === cfg.longa && p.ciclos === cfg.ciclos);
-  const alvoSel = pomo.alvo ? pomo.alvo.projId : "";
-  const projs = alvos.filter(p => p.tipo !== "Rotina"), rots = alvos.filter(p => p.tipo === "Rotina");
-  const alvoSumiu = alvoSel && !alvos.some(p => p.projId === alvoSel);
 
   const notaEl = n => ce("div", { key: n.id, className: "pomo-nota" + (n.vista ? " vista" : "") },
     ce("button", {
@@ -6024,6 +6089,29 @@ function PomodoroView({ pomo, alvos }) {
               key: i,
               className: i < t.ciclo || t.fase === "longa" ? "on" : i === t.ciclo && t.fase === "foco" && t.rodando ? "agora" : ""
             }))))),
+      t.fase === "foco" && ce("button", { className: "pomo-tarefa" + (pomo.alvo ? " on" : ""), onClick: () => setEscolhendo(true) },
+        ce("span", { style: { fontSize: 20, flex: "none" } }, pomo.alvo && pomo.alvo.emoji ? pomo.alvo.emoji : "🎯"),
+        ce("span", { style: { flex: 1, minWidth: 0 } },
+          ce("span", { className: "rot" }, pomo.alvo ? "Tarefa vinculada" + (pomo.alvo.projId ? " · vira flor 🌸 na Floresta" : "") : "Tarefa"),
+          ce("span", { className: "nm" }, pomo.alvo
+            ? pomo.alvo.nome + (pomo.alvo.etapa && pomo.alvo.etapa !== pomo.alvo.nome ? " · " + pomo.alvo.etapa : "")
+            : "Selecionar tarefa")),
+        ce("span", { style: { color: "var(--text-3)", flex: "none", fontSize: 18 } }, "›")),
+      t.fase === "foco" && !mexido && ce("div", { className: "pomo-rapidos" },
+        RAPIDOS.map(m => ce("button", {
+          key: m, className: "pomo-chip" + (outro === null && cfg.foco === m ? " on" : ""),
+          onClick: () => { setOutro(null); pomo.setCfg({ foco: m }); }
+        }, m + " min")),
+        outro === null
+          ? ce("button", { className: "pomo-chip" + (RAPIDOS.includes(cfg.foco) ? "" : " on"), onClick: () => setOutro(String(cfg.foco)) },
+              RAPIDOS.includes(cfg.foco) ? "Personalizado" : cfg.foco + " min ✎")
+          : ce(React.Fragment, null,
+              ce("input", {
+                type: "number", inputMode: "numeric", min: 1, max: 180, autoFocus: true, value: outro, "aria-label": "Minutos de foco",
+                onChange: e => setOutro(e.target.value),
+                onKeyDown: e => { if (e.key === "Enter") confirmarOutro(); if (e.key === "Escape") setOutro(null); }
+              }),
+              ce("button", { className: "pomo-chip on", onClick: confirmarOutro }, "ok"))),
       ce("div", { className: "pomo-ctrl" },
         ce("button", {
           className: "pomo-ic" + (confirma === "reiniciar" ? " alerta" : ""), disabled: !mexido,
@@ -6045,15 +6133,7 @@ function PomodoroView({ pomo, alvos }) {
         }, ce("svg", { width: 19, height: 19, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2.2, strokeLinecap: "round", strokeLinejoin: "round" },
           ce("path", { d: "M6 5l9 7-9 7z" }), ce("path", { d: "M18 5v14" })))),
       ce("div", { className: "pomo-dica", "aria-live": "polite" }, dica),
-      t.fase === "foco" && alvos.length > 0 && ce("div", { className: "pomo-alvo" },
-        ce("span", { style: { fontSize: 12, color: "var(--text-3)", flex: "none" } }, "Focando em"),
-        ce("select", {
-          value: alvoSumiu ? "" : alvoSel,
-          onChange: e => pomo.setAlvo(alvos.find(p => p.projId === e.target.value) || null)
-        },
-          ce("option", { value: "" }, "— nada específico —"),
-          projs.length > 0 && ce("optgroup", { label: "Projetos" }, projs.map(p => ce("option", { key: p.projId, value: p.projId }, (p.emoji ? p.emoji + " " : "") + p.projeto))),
-          rots.length > 0 && ce("optgroup", { label: "Rotinas" }, rots.map(p => ce("option", { key: p.projId, value: p.projId }, (p.emoji ? p.emoji + " " : "") + p.projeto)))))),
+      null),
 
     /* ---- caixinha de ideias ---- */
     ce("div", { className: "pomo-card" },
@@ -6146,7 +6226,12 @@ function PomodoroView({ pomo, alvos }) {
             ce("span", null, "Manter a tela acesa", ce("small", null, "enquanto o timer roda")),
             ce(PomoSwitch, { on: cfg.telaAcesa, rotulo: "Manter a tela acesa", onClick: () => pomo.setCfg({ telaAcesa: !cfg.telaAcesa }) }))),
         ce("div", { style: { fontSize: 11.5, color: "var(--text-3)", marginTop: 10, lineHeight: 1.5 } },
-          "No computador, a barra de espaço começa e pausa. Pular ou trocar de fase no meio do foco não conta como foco."))));
+          "No computador, a barra de espaço começa e pausa. Pular ou trocar de fase no meio do foco não conta como foco."))),
+    escolhendo && ce(PomoTarefaPicker, {
+      atual: pomo.alvo, projetos, agenda, log,
+      onEscolher: a => { pomo.setAlvo(a); setEscolhendo(false); },
+      onClose: () => setEscolhendo(false)
+    }));
 }
 
 /* pílula flutuante: o timer continua visível nas outras abas */
@@ -6182,6 +6267,416 @@ function PomoNotaRapida({ onSalvar, onClose }) {
       ce("div", { className: "row", style: { justifyContent: "flex-end", gap: 8, marginTop: 12 } },
         ce("button", { className: "btn", onClick: onClose }, "Cancelar"),
         ce("button", { className: "btn btn-primary", onClick: salvar, disabled: !txt.trim() }, "Guardar"))));
+}
+
+
+
+/* Vincular tarefa ao foco: check-ins de hoje primeiro, setas para outros dias */
+function PomoTarefaPicker({ atual, projetos, agenda, log, onEscolher, onClose }) {
+  const hoje = todayISO();
+  const [dia, setDia] = useState(atual && atual.dia ? atual.dia : hoje);
+  const entradas = useMemo(() => agendaDoDia(dia, projetos, [], agenda, log), [dia, projetos, agenda, log]);
+  const pend = entradas.filter(e => !e.feita), feitas = entradas.filter(e => e.feita);
+  useEffect(() => {
+    const k = e => { if (e.key === "Escape") onClose(); };
+    window.addEventListener("keydown", k);
+    return () => window.removeEventListener("keydown", k);
+  }, []);
+  const rotDia = dia === hoje ? "Hoje" : dia === somaDias(hoje, -1) ? "Ontem" : dia === somaDias(hoje, 1) ? "Amanhã"
+    : diaLocal(dia).toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "short" }).replace(".", "");
+  const alvoDe = e => {
+    const p = e.p, item = e.item;
+    const nome = e.tipo === "projeto" && p ? p.projeto : (item && item.titulo) || (p && p.projeto) || "Compromisso";
+    const vig = e.tipo === "projeto" && p ? etapaVigente(p) : null;
+    return {
+      key: e.key, dia, projId: p ? p.projId : "", nome, emoji: p ? (p.emoji || "") : "📌",
+      agendaId: item ? item.id : "", etapa: vig ? vig.texto : ""
+    };
+  };
+  const linha = e => {
+    const al = alvoDe(e), on = !!(atual && atual.key === e.key && atual.dia === dia);
+    const sub = [e.hora, al.etapa, e.feita ? "já feito" : ""].filter(Boolean).join(" · ");
+    return ce("button", { key: e.key, className: "pomo-tlinha" + (on ? " on" : "") + (e.feita ? " feita" : ""), onClick: () => onEscolher(al) },
+      ce("span", { style: { fontSize: 20, width: 26, textAlign: "center", flex: "none" } }, al.emoji || "•"),
+      ce("span", { style: { flex: 1, minWidth: 0 } },
+        ce("span", { className: "nm" }, al.nome),
+        sub && ce("span", { className: "sb" }, sub)),
+      on && ce("span", { style: { color: "var(--lime)", fontWeight: 700, flex: "none" } }, "✓"));
+  };
+  return ce("div", { className: "modal-bg", onClick: onClose },
+    ce("div", { className: "modal fade", onClick: e => e.stopPropagation() },
+      ce("div", { className: "row", style: { justifyContent: "space-between" } },
+        ce("div", { className: "pomo-h" }, "🎯 Vincular tarefa"),
+        ce("button", { className: "loja-mini", onClick: onClose, "aria-label": "Fechar" }, svgIcone("x", 16))),
+      ce("div", { style: { fontSize: 12.5, color: "var(--text-2)", marginTop: 6, lineHeight: 1.45 } },
+        "O foco vinculado a um projeto vira flor 🌸 na árvore dele na Floresta."),
+      ce("button", {
+        className: "pomo-tlinha" + (!atual ? " on" : ""), style: { borderTop: 0, marginTop: 8 }, onClick: () => onEscolher(null)
+      },
+        ce("span", { style: { fontSize: 18, width: 26, textAlign: "center", flex: "none" } }, "∅"),
+        ce("span", { style: { flex: 1 } }, ce("span", { className: "nm" }, "Sem tarefa vinculada")),
+        !atual && ce("span", { style: { color: "var(--lime)", fontWeight: 700 } }, "✓")),
+      ce("div", { className: "pomo-tdia" },
+        ce("button", { onClick: () => setDia(somaDias(dia, -1)), "aria-label": "Dia anterior" }, "‹"),
+        ce("div", { style: { textAlign: "center" } },
+          ce("div", { style: { fontSize: 14, fontWeight: 700, textTransform: "capitalize" } }, rotDia),
+          dia !== hoje && ce("button", { className: "loja-link", style: { fontSize: 12 }, onClick: () => setDia(hoje) }, "voltar para hoje")),
+        ce("button", { onClick: () => setDia(somaDias(dia, 1)), "aria-label": "Próximo dia" }, "›")),
+      entradas.length === 0 && ce("div", { style: { fontSize: 13, color: "var(--text-3)", padding: "14px 4px" } }, "Nenhum check-in neste dia."),
+      pend.map(linha),
+      feitas.length > 0 && ce("div", { style: { fontSize: 11, color: "var(--text-3)", margin: "12px 0 2px", letterSpacing: ".08em", textTransform: "uppercase", fontWeight: 600 } }, "Já feitos"),
+      feitas.map(linha)));
+}
+
+
+/* ============ FLORESTA 🌳 ============
+   Uma árvore por PROJETO por DIA, desenhada numa ilha isométrica low-poly.
+   O tamanho vem dos check-ins previstos no dia (mesma regra da aba Check-ins):
+     nada previsto → chão vazio · 0 feito → seca (hoje: semente) · <50% → broto
+     ≥50% → pequena · tudo → grande · check-in fora do previsto → broto bônus
+   Foco do Pomodoro vinculado ao projeto → flores na árvore daquele dia.
+   Tudo é derivado do Log/Agenda (já sincronizados); só a espécie escolhida
+   por projeto fica neste aparelho (localStorage life_floresta_v1). */
+const LS_FLORESTA = "life_floresta_v1";
+const FL_DIAS = 10, FL_MAX_OFF = 365;
+const FL_FORMAS = { pinheiro: "Pinheiro", copa: "Copa facetada", abeto: "Abeto", carvalho: "Carvalho", betula: "Bétula", arbusto: "Arbusto" };
+const FL_ORDEM_FORMAS = ["pinheiro", "copa", "abeto", "carvalho", "betula", "arbusto"];
+const FL_CATS = {
+  "Lazer e Música":              { cor: ["#d2c0f8", "#9a7fe0", "#6c52b8"], tom: "lilás",      base: "pinheiro" },
+  "Estudos":                     { cor: ["#86e3ca", "#43ad95", "#2a7f6c"], tom: "verde-água", base: "pinheiro" },
+  "Trabalho e Consultoria":      { cor: ["#f7d887", "#dba53c", "#a8761a"], tom: "âmbar",      base: "copa" },
+  "Bem-estar e Espiritualidade": { cor: ["#b4e68e", "#6db04a", "#467d2c"], tom: "verde",      base: "carvalho" },
+  "Casa e Rotina":               { cor: ["#ffc8a0", "#e98a4f", "#b45e2a"], tom: "laranja",    base: "arbusto" },
+  "Treinos":                     { cor: ["#ffb0a6", "#e3655a", "#a8403a"], tom: "coral",      base: "abeto" }
+};
+const FL_CAT_PADRAO = { cor: ["#a9d3f5", "#5b9fd6", "#346f9f"], tom: "azul", base: "copa" };
+const FL_CURVA = [0, 5, 15, 30, 60, 100]; // árvores grandes na categoria para liberar cada espécie
+const FL_CINZA = ["#c9cdc4", "#9da39a", "#737a70"];
+const flCat = nome => FL_CATS[nome] || FL_CAT_PADRAO;
+const flEspecies = nome => {
+  const c = flCat(nome);
+  return [c.base].concat(FL_ORDEM_FORMAS.filter(f => f !== c.base))
+    .map((forma, i) => ({ forma, nome: FL_FORMAS[forma] + " " + c.tom, precisa: FL_CURVA[i] }));
+};
+const flPrefs = () => { try { return JSON.parse(localStorage.getItem(LS_FLORESTA) || "{}") || {}; } catch (e) { return {}; } };
+function flEspecieDe(p, grandes, prefs) {
+  const lista = flEspecies(p.categoria), n = (grandes || {})[p.categoria] || 0;
+  const esc = prefs && prefs.especie && prefs.especie[p.projId];
+  return lista.find(e => e.forma === esc && n >= e.precisa) || lista[0];
+}
+
+/* ---- dados ---- */
+function ctxFloresta(projetos, agenda, log, pausas, sessoes) {
+  const cont = {}, primeiro = {}, ag = {}, flores = {}, agPorProj = {};
+  (log || []).forEach(ev => {
+    const d = String(ev.data).slice(0, 10);
+    if (ev.projeto) {
+      cont[ev.projeto + "|" + d] = (cont[ev.projeto + "|" + d] || 0) + 1;
+      if (!primeiro[ev.projeto] || d < primeiro[ev.projeto]) primeiro[ev.projeto] = d;
+    }
+    if (ev.agendaId) ag[ev.agendaId + "|" + d] = true;
+  });
+  (agenda || []).forEach(a => { if (a.projId) (agPorProj[a.projId] = agPorProj[a.projId] || []).push(a); });
+  (sessoes || []).forEach(s => { if (s.projId) flores[s.projId + "|" + s.dia] = (flores[s.projId + "|" + s.dia] || 0) + 1; });
+  return { pausas: pausas || [], cont, primeiro, ag, flores, agPorProj };
+}
+/* menos: { agendaId } → como estava ANTES do último check-in (para a animação do aviso) */
+function celulaFloresta(p, dia, ctx, menos) {
+  const hoje = todayISO();
+  let prev = 0, feitos = 0;
+  const contDia = Math.max(0, (ctx.cont[p.projeto + "|" + dia] || 0) - (menos ? 1 : 0));
+  if (!emPausa(ctx.pausas, dia)) {
+    const itens = (ctx.agPorProj[p.projId] || []).filter(a => ocorreNoDia(a, dia));
+    const ligado = itens.some(avancaProjeto);
+    if (ehRecorrente(p) && previstoNoDia(p, dia) && !ligado) {
+      const pri = ctx.primeiro[p.projeto];
+      // no passado só conta depois do 1º check-in do projeto (mesma regra da aba Check-ins)
+      if (dia >= hoje || (pri && dia >= pri)) { prev++; if (contDia > 0) feitos++; }
+    }
+    itens.forEach(a => {
+      prev++;
+      if (ctx.ag[a.id + "|" + dia] && !(menos && menos.agendaId === a.id)) feitos++;
+    });
+  }
+  const flores = ctx.flores[p.projId + "|" + dia] || 0;
+  let lv;
+  if (!prev) lv = contDia > 0 ? 2 : 0;
+  else if (feitos >= prev) lv = 4;
+  else if (feitos / prev >= 0.5) lv = 3;
+  else if (feitos > 0) lv = 2;
+  else lv = dia >= hoje ? 5 : 1; // hoje ainda dá tempo: semente
+  return { lv, prev, feitos, bonus: !prev && contDia > 0, flores };
+}
+function flGrandes(projetos, ctx) {
+  const out = {}, hoje = todayISO(), lim = somaDias(hoje, -730);
+  (projetos || []).forEach(p => {
+    let ini = ctx.primeiro[p.projeto] || "";
+    (ctx.agPorProj[p.projId] || []).forEach(a => { if (a.data && (!ini || a.data < ini)) ini = a.data; });
+    if (!ini || ini > hoje) return;
+    if (ini < lim) ini = lim;
+    let n = 0;
+    for (let d = ini; d <= hoje; d = somaDias(d, 1)) if (celulaFloresta(p, d, ctx).lv === 4) n++;
+    out[p.categoria] = (out[p.categoria] || 0) + n;
+  });
+  return out;
+}
+
+/* ---- desenho (strings SVG, coordenadas locais: chão em 0,0) ---- */
+const flEsc = s => String(s).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch]);
+const flCorta = (s, n) => { const a = Array.from(String(s)); return a.length > n ? a.slice(0, n - 1).join("") + "…" : a.join(""); };
+const flN = v => +v.toFixed(2);
+const flPoly = (pts, f) => '<polygon points="' + pts.map(p => flN(p[0]) + "," + flN(p[1])).join(" ") + '" fill="' + f + '"/>';
+const FL_TRONCO = ["#a8774c", "#7b5232"], FL_BETULA = ["#efece4", "#c9c3b5"];
+const FL_SECO = "#8f7a62", FL_FLOR = "#f28ab4", FL_OURO = "#f0c23c";
+const flTronco = (th, w, c) => { c = c || FL_TRONCO; return '<rect x="' + (-w) + '" y="' + (-th) + '" width="' + w + '" height="' + th + '" fill="' + c[0] + '"/><rect x="0" y="' + (-th) + '" width="' + w + '" height="' + th + '" fill="' + c[1] + '"/>'; };
+function flCone(b, R, H, c, dx) {
+  dx = dx || 0;
+  return flPoly([[dx, b - H], [dx - R, b], [dx - R * .1, b + R * .38]], c[0]) +
+    flPoly([[dx, b - H], [dx - R * .1, b + R * .38], [dx + R, b]], c[2]) +
+    flPoly([[dx, b - H], [dx - R * .35, b + R * .1], [dx - R * .1, b + R * .38]], c[1]);
+}
+function flHex(cy, r, c, dx) {
+  dx = dx || 0;
+  const p0 = [dx, cy - r], p1 = [dx + .87 * r, cy - .5 * r], p2 = [dx + .87 * r, cy + .5 * r], p3 = [dx, cy + r],
+    p4 = [dx - .87 * r, cy + .5 * r], p5 = [dx - .87 * r, cy - .5 * r], m = [dx + .12 * r, cy + .08 * r];
+  return flPoly([p5, p4, p3, m], c[1]) + flPoly([p1, p2, p3, m], c[2]) + flPoly([p0, p5, m, p1], c[0]);
+}
+const FL_ALTURA = { pinheiro: 34, copa: 33, abeto: 35, carvalho: 33, betula: 33, arbusto: 22 };
+function flCopa(forma, grande, c) {
+  if (forma === "pinheiro") return grande ? flTronco(7, 2.5) + flCone(-5, 13, 22, c) + flCone(-16, 10, 18, c) : flTronco(5, 2) + flCone(-4, 9, 16, c);
+  if (forma === "abeto") return grande ? flTronco(5, 2) + flCone(-3, 11, 16, c) + flCone(-13, 9, 15, c) + flCone(-22, 6.5, 13, c) : flTronco(4, 1.8) + flCone(-3, 7, 12, c) + flCone(-10, 5, 10, c);
+  if (forma === "carvalho") return grande ? flTronco(8, 2.8) + flHex(-15, 8, c, -6) + flHex(-15, 8, c, 6) + flHex(-24, 9, c, 0) : flTronco(5, 2) + flHex(-11, 6, c, -3) + flHex(-14, 6.5, c, 3);
+  if (forma === "betula") return grande
+    ? flTronco(14, 2.2, FL_BETULA) + '<rect x="-2.2" y="-9" width="2" height="1.2" fill="#55504a"/><rect x="0.4" y="-5" width="1.6" height="1.1" fill="#55504a"/>' + flHex(-23, 9.5, c)
+    : flTronco(9, 1.8, FL_BETULA) + flHex(-15, 6.5, c);
+  if (forma === "arbusto") return grande ? flHex(-8, 8, c, -6) + flHex(-8, 8, c, 6) + flHex(-13, 9, c, 0) : flHex(-6, 6, c, -3) + flHex(-8, 6.5, c, 3);
+  return grande ? flTronco(9, 2.5) + flHex(-21, 12.5, c) : flTronco(6, 2) + flHex(-13, 8, c); // copa
+}
+function flArvore(lv, forma, c, flores, bonus) {
+  let o = "";
+  if (lv === 5) return '<ellipse cx="0" cy="-1" rx="5.5" ry="2.8" fill="#8a5a36"/><ellipse cx="0.5" cy="-2.8" rx="1.7" ry="1.2" fill="#d9b06a"/>' +
+    (flores ? '<path d="M7 -1V-6" stroke="#6db04a" stroke-width="1.3"/><circle cx="7" cy="-7" r="2.4" fill="' + FL_FLOR + '"/>' : "");
+  if (lv === 1) return '<g stroke="' + FL_SECO + '" stroke-width="2" stroke-linecap="round" fill="none"><path d="M0 0V-20"/><path d="M0 -10l-6 -6"/><path d="M0 -14l5 -5"/><path d="M-6 -16l-1 -4"/></g>';
+  if (lv === 2) o += '<path d="M0 0V-7" stroke="' + c[2] + '" stroke-width="1.8" stroke-linecap="round"/>' + flPoly([[0, -6], [-7, -10], [-2, -4]], c[0]) + flPoly([[0, -7], [7, -11], [2, -4]], c[1]);
+  if (lv === 3 || lv === 4) o += '<ellipse cx="0" cy="1" rx="10" ry="3.6" fill="#000" opacity=".16"/>' + flCopa(forma, lv === 4, c);
+  if (flores && lv >= 2) {
+    const k = lv === 4 ? (FL_ALTURA[forma] || 33) / 34 : lv === 3 ? .6 * (FL_ALTURA[forma] || 33) / 34 : .35;
+    [[-5, -17], [5, -12], [2, -25]].slice(0, Math.min(3, flores)).forEach(([x, y]) => {
+      o += '<circle cx="' + x + '" cy="' + flN(y * k) + '" r="2.3" fill="' + FL_FLOR + '"/>';
+    });
+  }
+  if (bonus) o += flPoly([[9, -24], [11, -20], [9, -16], [7, -20]], FL_OURO);
+  return o;
+}
+function flTile(x, y, a, h, t, top) {
+  return flPoly([[x - a, y], [x, y + h], [x, y + h + t], [x - a, y + t]], "#9a6b45") +
+    flPoly([[x, y + h], [x + a, y], [x + a, y + t], [x, y + h + t]], "#7a5233") +
+    flPoly([[x, y - h], [x + a, y], [x, y + h], [x - a, y]], top);
+}
+const flTopo = lv => lv === 0 ? "#c7d0b8" : lv === 1 ? "#d7c590" : "#9fd174";
+// mini árvore num bloquinho de terra (legenda, galeria de espécies, aviso)
+function flMini(lv, forma, c, flores, bonus, tam, cls) {
+  return '<svg viewBox="-24 -46 48 60" width="' + tam + '" height="' + Math.round(tam * 1.25) + '" aria-hidden="true">' +
+    flTile(0, 0, 20, 10, 5, flTopo(lv)) + '<g' + (cls ? ' class="' + cls + '"' : '') + ' transform="translate(0 1)">' + flArvore(lv, forma, c, flores, bonus) + "</g></svg>";
+}
+
+function flIlhaSVG(linhas, dias, hoje, especieDe, sel) {
+  const R = linhas.length, C = dias.length;
+  if (!R) return null;
+  const a = 16, h = 8, t = 5, s = .64, ang = 26.565;
+  const nomes = linhas.map(l => flCorta((l.p.emoji ? l.p.emoji + " " : "") + l.p.projeto, 15));
+  const lw = nomes.map(n => n.length * 6.6 + 4);
+  // nomes no chão, saindo da ponta da frente de cada fileira (colados em hoje): lá não há árvore para cobrir
+  const ox = R * a + 6, oy = 34, CN = C + 0.3;
+  const X = (c, r) => ox + (c - r) * a, Y = (c, r) => oy + (c + r) * h;
+  let W = ox + C * a + 6, H = Y(C - 1, R - 1) + h + t + 22;
+  lw.forEach((w, r) => { W = Math.max(W, X(CN, r) + w * .894 + 6); H = Math.max(H, Y(CN, r) + w * .447 + 14); });
+  W = Math.ceil(W); H = Math.ceil(H);
+  const selR = sel ? linhas.findIndex(l => l.p.projId === sel.projId) : -1;
+  const rotulo = r => '<text data-r="' + r + '" class="fl-lab' + (r === selR ? " on" : "") + '" transform="translate(' + flN(X(CN, r)) + " " + flN(Y(CN, r)) +
+    ") rotate(" + ang + ')" dy="4" text-anchor="start">' + flEsc(nomes[r]) + "</text>";
+  const celula = (r, c) => {
+    const k = linhas[r].cel[c], x = X(c, r), y = Y(c, r), p = linhas[r].p;
+    return '<g data-r="' + r + '" data-c="' + c + '">' + flTile(x, y, a, h, t, flTopo(k.lv)) +
+      (k.lv ? '<g transform="translate(' + x + " " + (y + 1) + ") scale(" + s + ')">' + flArvore(k.lv, especieDe(p).forma, flCat(p.categoria).cor, k.flores, k.bonus) + "</g>" : "") + "</g>";
+  };
+  let o = "";
+  nomes.forEach((n, r) => { o += rotulo(r); });
+  const cels = [];
+  for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) cels.push([r, c]);
+  cels.sort((p, q) => (p[0] + p[1]) - (q[0] + q[1]) || p[1] - q[1]);
+  cels.forEach(([r, c]) => { o += celula(r, c); });
+  dias.forEach((d, c) => {
+    const ult = c === C - 1;
+    if (!ult && (C - 1 - c) % 3) return;
+    const eh = d === hoje;
+    o += '<text class="fl-dia' + (eh ? " hoje" : "") + '" x="' + X(c, R - 1) + '" y="' + (Y(c, R - 1) + h + t + 14) + '" text-anchor="middle">' +
+      (eh ? "hoje" : d.slice(8, 10) + "/" + d.slice(5, 7)) + "</text>";
+  });
+  // destaque: véu escuro por cima de tudo e a fileira escolhida redesenhada acima dele
+  if (selR >= 0) {
+    o += '<rect x="0" y="0" width="' + W + '" height="' + H + '" class="fl-veu"/>';
+    for (let c = 0; c < C; c++) o += celula(selR, c);
+    o += rotulo(selR);
+  }
+  if (selR >= 0 && sel.dia) {
+    const c = dias.indexOf(sel.dia);
+    if (c >= 0) {
+      const nome = flCorta(linhas[selR].p.projeto, 22), w = Array.from(nome).length * 6.4 + 18;
+      const x = Math.min(W - w - 2, Math.max(2, X(c, selR) - w / 2)), y = Math.max(2, Y(c, selR) - 46);
+      o += '<rect x="' + flN(x) + '" y="' + flN(y) + '" width="' + flN(w) + '" height="20" rx="10" class="fl-tag"/>' +
+        '<text x="' + flN(x + w / 2) + '" y="' + flN(y + 14) + '" text-anchor="middle" class="fl-tag-t">' + flEsc(nome) + "</text>";
+    }
+  }
+  return '<svg viewBox="0 0 ' + W + " " + H + '" style="max-width:' + Math.round(W * 1.6) + 'px" role="img" aria-label="Floresta: uma árvore por projeto por dia">' + o + "</svg>";
+}
+
+const flDiaTxt = (dia, hoje) => dia === hoje ? "hoje" : dia === somaDias(hoje, -1) ? "ontem"
+  : diaLocal(dia).toLocaleDateString("pt-BR", { weekday: "short", day: "2-digit", month: "2-digit" }).replace(".", "");
+function flDescricao(k) {
+  const nomes = ["nada previsto", "seca", "broto", "pequena", "grande", "semente plantada"];
+  let t;
+  if (!k.lv) t = "nada previsto";
+  else if (k.bonus) t = "check-in fora do previsto · broto bônus";
+  else if (k.lv === 5) t = k.prev + (k.prev === 1 ? " check-in previsto" : " check-ins previstos") + " · semente plantada";
+  else t = k.feitos + " de " + k.prev + " check-in" + (k.prev === 1 ? "" : "s") + " · " + nomes[k.lv];
+  if (k.flores) t += " · 🌸 " + k.flores + (k.flores === 1 ? " foco" : " focos");
+  return t;
+}
+
+function Floresta({ projetos, ctx, ordemCat }) {
+  const hoje = todayISO();
+  const [off, setOff] = useState(0);
+  const [sel, setSel] = useState(null); // { projId, dia } — dia null = fileira inteira
+  const [picker, setPicker] = useState(null); // projeto com a galeria de espécies aberta
+  const [prefs, setPrefs] = useState(flPrefs);
+  const salvarEspecie = (projId, forma) => {
+    const n = { ...prefs, especie: { ...(prefs.especie || {}), [projId]: forma } };
+    setPrefs(n);
+    try { localStorage.setItem(LS_FLORESTA, JSON.stringify(n)); } catch (e) {}
+  };
+  const grandes = useMemo(() => flGrandes(projetos, ctx), [projetos, ctx]);
+  const fim = somaDias(hoje, -off);
+  const dias = useMemo(() => Array.from({ length: FL_DIAS }, (_, i) => somaDias(fim, i - FL_DIAS + 1)), [fim]);
+  const ordenados = useMemo(() => {
+    const cats = ordenarCategorias(Array.from(new Set(projetos.map(p => p.categoria))), ordemCat);
+    const out = [];
+    cats.forEach(cat => projetos.forEach(p => { if (p.categoria === cat) out.push(p); }));
+    return out;
+  }, [projetos, ordemCat]);
+  // "projetos vigentes": quem teve algo previsto ou feito nesses 10 dias
+  const linhas = useMemo(() => ordenados.map(p => ({ p, cel: dias.map(d => celulaFloresta(p, d, ctx)) }))
+    .filter(l => l.cel.some(k => k.lv !== 0)), [ordenados, dias, ctx]);
+  const especieDe = p => flEspecieDe(p, grandes, prefs);
+  const svg = useMemo(() => flIlhaSVG(linhas, dias, hoje, especieDe, sel), [linhas, dias, hoje, grandes, prefs, sel]);
+
+  // arrastar para o lado = andar no tempo (para a direita, o passado)
+  const drag = useRef(null), arrastou = useRef(false);
+  const down = e => { drag.current = { x: e.clientX, off, preso: false }; arrastou.current = false; };
+  const move = e => {
+    const d = drag.current;
+    if (!d) return;
+    const dx = e.clientX - d.x;
+    if (Math.abs(dx) < 10 && !d.preso) return;
+    if (!d.preso) { d.preso = true; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (er) {} }
+    arrastou.current = true;
+    const n = Math.max(0, Math.min(FL_MAX_OFF, d.off + Math.round(dx / 26)));
+    if (n !== off) { setOff(n); setSel(null); }
+  };
+  const up = () => { drag.current = null; };
+  const clique = e => {
+    if (arrastou.current) { arrastou.current = false; return; }
+    const el = e.target.closest ? e.target.closest("[data-r]") : null;
+    if (!el) { setSel(null); return; }
+    const l = linhas[+el.getAttribute("data-r")];
+    if (!l) return;
+    const c = el.getAttribute("data-c");
+    const novo = { projId: l.p.projId, dia: c == null ? null : dias[+c] };
+    setSel(sel && sel.projId === novo.projId && sel.dia === novo.dia ? null : novo);
+  };
+  const andar = n => { setOff(Math.max(0, Math.min(FL_MAX_OFF, off + n))); setSel(null); };
+
+  const fmtCurto = d => diaLocal(d).toLocaleDateString("pt-BR", { day: "numeric", month: "short" }).replace(".", "");
+  const faixa = fmtCurto(dias[0]) + " – " + (off === 0 ? "hoje" : fmtCurto(dias[dias.length - 1]));
+  const linhaSel = sel && linhas.find(l => l.p.projId === sel.projId);
+  let det = "Toque numa árvore ou num nome · arraste para os lados para andar no tempo";
+  if (linhaSel) {
+    const p = linhaSel.p, nome = (p.emoji ? p.emoji + " " : "") + p.projeto;
+    det = sel.dia ? nome + " · " + flDiaTxt(sel.dia, hoje) + " · " + flDescricao(linhaSel.cel[dias.indexOf(sel.dia)]) : nome + " · " + especieDe(p).nome;
+  }
+  const cor = FL_CATS["Bem-estar e Espiritualidade"].cor;
+  const legenda = [["semente", 5], ["seca", 1], ["broto", 2], ["pequena", 3], ["grande", 4], ["foco", 4, 2], ["bônus", 2, 0, true]];
+
+  return ce("div", { className: "fl fade" },
+    ce("div", { className: "fl-top" },
+      ce("div", null,
+        ce("div", { className: "fl-tit" }, "🌳 Floresta"),
+        ce("div", { className: "fl-sub" }, faixa)),
+      ce("div", { className: "fl-nav" },
+        ce("button", { onClick: () => andar(5), title: "5 dias para trás", "aria-label": "Dias anteriores" }, "‹"),
+        off > 0 && ce("button", { className: "hoje", onClick: () => andar(-off) }, "hoje"),
+        ce("button", { onClick: () => andar(-5), disabled: off === 0, title: "5 dias para frente", "aria-label": "Dias seguintes" }, "›"))),
+    svg
+      ? ce("div", {
+          className: "fl-ilha", onPointerDown: down, onPointerMove: move, onPointerUp: up, onPointerCancel: up, onClick: clique,
+          dangerouslySetInnerHTML: { __html: svg }
+        })
+      : ce("div", { className: "fl-vazio" }, "Nada previsto nesses dias. Projetos com recorrência ou compromissos na agenda viram árvores aqui."),
+    svg && ce("div", { className: "fl-det" },
+      ce("span", { style: { minWidth: 0 } }, det),
+      linhaSel && ce("button", { className: "loja-link", style: { flex: "none" }, onClick: () => setPicker(linhaSel.p) }, "espécie ›")),
+    ce("div", { className: "fl-leg" }, legenda.map(([n, lv, fl, b]) => ce("span", { key: n },
+      ce("span", { dangerouslySetInnerHTML: { __html: flMini(lv, "copa", cor, fl || 0, !!b, 18) } }), n))),
+    picker && ce(FlEspeciePicker, {
+      p: picker, grandes, atual: especieDe(picker),
+      onEscolher: forma => { salvarEspecie(picker.projId, forma); setPicker(null); },
+      onClose: () => setPicker(null)
+    }));
+}
+
+function FlEspeciePicker({ p, grandes, atual, onEscolher, onClose }) {
+  const lista = flEspecies(p.categoria), n = grandes[p.categoria] || 0, cor = flCat(p.categoria).cor;
+  const prox = lista.find(e => n < e.precisa);
+  useEffect(() => {
+    const k = e => { if (e.key === "Escape") onClose(); };
+    window.addEventListener("keydown", k);
+    return () => window.removeEventListener("keydown", k);
+  }, []);
+  return ce("div", { className: "modal-bg", onClick: onClose },
+    ce("div", { className: "modal fade", onClick: e => e.stopPropagation() },
+      ce("div", { className: "row", style: { justifyContent: "space-between", gap: 10 } },
+        ce("div", { style: { minWidth: 0 } },
+          ce("div", { className: "pomo-h" }, "🌱 Espécie"),
+          ce("div", { style: { fontSize: 16, fontWeight: 600, marginTop: 4 } }, (p.emoji ? p.emoji + " " : "") + p.projeto)),
+        ce("button", { className: "loja-mini", onClick: onClose, "aria-label": "Fechar" }, svgIcone("x", 16))),
+      ce("div", { style: { fontSize: 12.5, color: "var(--text-2)", marginTop: 8, lineHeight: 1.45 } },
+        "🌳 " + n + (n === 1 ? " árvore grande" : " árvores grandes") + " em " + p.categoria + ". " +
+        (prox ? "Próxima espécie com " + prox.precisa + " (faltam " + (prox.precisa - n) + ")." : "Todas as espécies liberadas!")),
+      ce("div", { className: "fl-esp" }, lista.map(e => {
+        const livre = n >= e.precisa, usando = atual.forma === e.forma;
+        return ce("button", {
+          key: e.forma, className: "fl-esp-c" + (usando ? " on" : ""), disabled: !livre,
+          onClick: () => livre && onEscolher(e.forma)
+        },
+          ce("span", { dangerouslySetInnerHTML: { __html: flMini(4, e.forma, livre ? cor : FL_CINZA, 0, false, 54) } }),
+          ce("span", { className: "fl-esp-n" }, FL_FORMAS[e.forma]),
+          ce("span", { className: "fl-esp-s" }, usando ? "em uso" : livre ? "usar" : "🔒 " + e.precisa + " grandes"));
+      }))));
+}
+
+/* mini árvore no aviso de "+💎": mostra o estágio de antes e cresce para o de agora */
+function FlArvoreToast({ arv, ctx }) {
+  const p = arv.p;
+  const grandes = useMemo(() => flGrandes([p], ctx), []);
+  const forma = flEspecieDe(p, grandes, flPrefs()).forma, cor = flCat(p.categoria).cor;
+  const depois = celulaFloresta(p, arv.dia, ctx), antes = celulaFloresta(p, arv.dia, ctx, { agendaId: arv.agendaId });
+  const [cresceu, setCresceu] = useState(false);
+  useEffect(() => { const t = setTimeout(() => setCresceu(true), 450); return () => clearTimeout(t); }, []);
+  const k = cresceu ? depois : antes;
+  return ce("span", {
+    key: cresceu ? "d" : "a", className: "fl-toast-arv",
+    dangerouslySetInnerHTML: { __html: flMini(k.lv || 5, forma, cor, k.flores, k.bonus, 30, cresceu ? "fl-grow" : "") }
+  });
 }
 
 
