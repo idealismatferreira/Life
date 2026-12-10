@@ -2191,6 +2191,7 @@ function resetRotinas(list) {
     agenda: agenda,
     log: log,
     onCheckin: avancar,
+    onDesfazer: desfazerCheckin,
     onAgendarHoje: agendarResgateHoje,
     onEdit: p => setEditing({ ref: p, ...p }),
     onCotar: cotar,
@@ -3545,9 +3546,10 @@ function PassarHojeModal({ p, et, gemas, horaInicial, onAgendar, onConcluir, onC
 }
 
 /* ============ ABA CHECK-INS: A FILA DO DIA ============ */
-function CheckinsView({ projetos, rotinas, agenda, log, onCheckin, onAgendarHoje, onEdit, onCotar, onCotarAvulsa, onTick, onAbrir, onNovo, ordemDia, onReordenar, onResetOrdem }) {
+function CheckinsView({ projetos, rotinas, agenda, log, onCheckin, onDesfazer, onAgendarHoje, onEdit, onCotar, onCotarAvulsa, onTick, onAbrir, onNovo, ordemDia, onReordenar, onResetOrdem }) {
   const hoje = todayISO();
   const [diaSel, setDiaSel] = useState(hoje);
+  const [extraAberto, setExtraAberto] = useState(false); // check-in fora do previsto (inclusive retroativo)
   const [adiado, setAdiado] = useState(() => {
     try { return localStorage.getItem(LS_ADIADO) === hoje; } catch (e) { return false; }
   });
@@ -3832,6 +3834,18 @@ function CheckinsView({ projetos, rotinas, agenda, log, onCheckin, onAgendarHoje
       style: { marginTop: 8, marginLeft: 50 },
       onClick: () => onNovo(diaSel)
     }, "＋ agendar neste dia"),
+    diaSel <= hoje && /*#__PURE__*/React.createElement("button", {
+      className: "btn btn-ghost btn-sm",
+      style: { marginTop: 8, marginLeft: 6 },
+      onClick: () => setExtraAberto(true)
+    }, "＋ check-in fora do previsto"),
+    extraAberto && ce(CheckinExtraModal, {
+      dia: diaSel, projetos, log,
+      jaNaLista: new Set(entradas.filter(e => e.p).map(e => e.p.projId)),
+      onCheckin: p => onCheckin(p, diaSel),
+      onDesfazer: p => onDesfazer(p, diaSel),
+      onClose: () => setExtraAberto(false)
+    }),
 
     // cartão que segue o dedo enquanto arrasta um atrasado
     rg && /*#__PURE__*/React.createElement("div", {
@@ -6677,6 +6691,46 @@ function FlArvoreToast({ arv, ctx }) {
     key: cresceu ? "d" : "a", className: "fl-toast-arv",
     dangerouslySetInnerHTML: { __html: flMini(k.lv || 5, forma, cor, k.flores, k.bonus, 30, cresceu ? "fl-grow" : "") }
   });
+}
+
+
+
+/* Check-in de projeto num dia em que ele não estava previsto (hoje ou qualquer dia passado).
+   Conta como passada normal na etapa vigente e vira "broto bônus" na Floresta. */
+function CheckinExtraModal({ dia, projetos, log, jaNaLista, onCheckin, onDesfazer, onClose }) {
+  const hoje = todayISO();
+  const [busca, setBusca] = useState("");
+  useEffect(() => {
+    const k = e => { if (e.key === "Escape") onClose(); };
+    window.addEventListener("keydown", k);
+    return () => window.removeEventListener("keydown", k);
+  }, []);
+  const q = busca.trim().toLowerCase();
+  const lista = projetos.filter(p => !jaNaLista.has(p.projId) && (!q || p.projeto.toLowerCase().includes(q)));
+  const rot = dia === hoje ? "hoje" : dia === somaDias(hoje, -1) ? "ontem"
+    : diaLocal(dia).toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "short" }).replace(".", "");
+  return ce("div", { className: "modal-bg", onClick: onClose },
+    ce("div", { className: "modal fade", onClick: e => e.stopPropagation() },
+      ce("div", { className: "row", style: { justifyContent: "space-between" } },
+        ce("div", { className: "pomo-h" }, "＋ Check-in fora do previsto"),
+        ce("button", { className: "loja-mini", onClick: onClose, "aria-label": "Fechar" }, svgIcone("x", 16))),
+      ce("div", { style: { fontSize: 12.5, color: "var(--text-2)", marginTop: 6, lineHeight: 1.45 } },
+        "Registra uma passada em " + rot + ", mesmo sem estar previsto. Na Floresta vira broto bônus."),
+      ce("input", { value: busca, placeholder: "buscar projeto", onChange: e => setBusca(e.target.value), style: { marginTop: 12 } }),
+      ce("div", { style: { marginTop: 6, maxHeight: "52vh", overflowY: "auto" } },
+        lista.length === 0 && ce("div", { style: { fontSize: 13, color: "var(--text-3)", padding: "14px 4px" } },
+          q ? "Nenhum projeto com esse nome." : "Todos os projetos já estão na lista deste dia."),
+        lista.map(p => {
+          const n = feitoNoDia(log, p.projeto, dia), vig = etapaVigente(p);
+          return ce("div", { key: p.projId, className: "pomo-tlinha", style: { cursor: "default" } },
+            ce("span", { style: { fontSize: 20, width: 26, textAlign: "center", flex: "none" } }, p.emoji || "•"),
+            ce("span", { style: { flex: 1, minWidth: 0 } },
+              ce("span", { className: "nm" }, p.projeto),
+              ce("span", { className: "sb" }, vig ? vig.texto : "sem etapa em andamento")),
+            n > 0 && ce("button", { className: "loja-link", style: { color: "var(--text-3)", flex: "none" }, onClick: () => onDesfazer(p) }, "desfazer"),
+            n > 0 && ce("span", { style: { color: "var(--lime)", fontWeight: 700, flex: "none" } }, "✓" + (n > 1 ? n : "")),
+            n === 0 && vig && ce("button", { className: "btn btn-primary btn-sm", style: { flex: "none" }, onClick: () => onCheckin(p) }, "✓ feito"));
+        }))));
 }
 
 
