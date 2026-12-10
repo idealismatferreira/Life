@@ -1414,6 +1414,7 @@ function App() {
   const [carteira, setCarteira] = useState([]); // compras de jogo, emergências e pausas
   const [agenda, setAgenda] = useState([]); // compromissos com data/hora (avulsos ou ligados a projeto)
   const [agendando, setAgendando] = useState(null); // {data} = novo | {item, dia} = editar
+  const [reagendar, setReagendar] = useState(null); // {e, dia}: check-in de outro dia, tocado para mover
   const [ordenacao, setOrdenacao] = useState("personalizada"); // "recompensa" | "personalizada"
   const [ordemDia, setOrdemDia] = useState({}); // { "yyyy-mm-dd": [keys] } ordem arrastada na aba Check-ins
   const [loja, setLoja] = useState(LOJA_PADRAO); // catálogo de recompensas (editável)
@@ -2012,6 +2013,29 @@ function resetRotinas(list) {
       desfazer: () => { setAgenda(prev => prev.filter(a => a.id !== item.id)); setToast(null); } });
     return "a-" + item.id;
   }
+  /* Move um check-in de um dia para outro (padrão: hoje).
+     - compromisso único: muda a data dele
+     - compromisso que repete: pula só aquela ocorrência e cria um avulso no dia novo
+     - dia previsto de um projeto: cria um compromisso ligado ao projeto no dia novo (o dia original fica como estava) */
+  function reagendarEntrada(e, deDia, paraDia) {
+    const antes = agenda;
+    let novo = null;
+    if (e.item) {
+      const it = e.item;
+      if (!it.repetir) setAgenda(prev => prev.map(a => a.id === it.id ? { ...a, data: paraDia } : a));
+      else {
+        novo = { ...it, id: uid(), data: paraDia, repetir: "", dias: [], excecoes: [] };
+        setAgenda(prev => [...prev.map(a => a.id === it.id ? { ...a, excecoes: [...(a.excecoes || []), deDia] } : a), novo]);
+      }
+    } else if (e.p) {
+      novo = { id: uid(), titulo: "", data: paraDia, hora: e.hora || "", duracao: 0, projId: e.p.projId, esforco: "", repetir: "", dias: [], excecoes: [] };
+      setAgenda(prev => [...prev, novo]);
+    }
+    const nome = e.p ? (e.p.emoji || "📌") + " " + e.p.projeto : "📌 " + ((e.item && e.item.titulo) || "Compromisso");
+    const quando = paraDia === todayISO() ? "hoje" : paraDia === somaDias(todayISO(), 1) ? "amanhã" : paraDia.slice(8, 10) + "/" + paraDia.slice(5, 7);
+    setReagendar(null);
+    setToast({ txt: "📅 " + nome + " → " + quando, id: uid(), desfazer: () => { setAgenda(antes); setToast(null); } });
+  }
   // soDia: esconde só uma ocorrência de um compromisso que repete
   function excluirAgenda(item, soDia) {
     setAgenda(prev => soDia
@@ -2080,7 +2104,9 @@ function resetRotinas(list) {
     try { abrir = localStorage.getItem(LS_SIDEBAR) === "1"; } catch (e) {}
     if (abrir) alternarSidebar(true);
   }, [loaded]);
-  function abrirEntrada(e, dia) {
+  function abrirEntrada(e, dia, direto) {
+    // check-in pendente de outro dia: primeiro oferece mover (ex.: o de sábado para hoje)
+    if (!direto && !e.feita && dia !== todayISO() && e.tipo !== "rotina") return setReagendar({ e, dia });
     if (e.item) setAgendando({ item: e.item, dia });
     else if (e.tipo === "projeto") setEditing({ ref: e.p, ...e.p });
   }
@@ -2372,7 +2398,12 @@ function resetRotinas(list) {
     className: "fab-agendar",
     title: "Agendar compromisso",
     onClick: () => setAgendando({ data: todayISO() })
-  }, "＋"), agendando && /*#__PURE__*/React.createElement(AgendarModal, {
+  }, "＋"), reagendar && ce(ReagendarModal, {
+    e: reagendar.e, dia: reagendar.dia,
+    onMover: para => reagendarEntrada(reagendar.e, reagendar.dia, para),
+    onAbrir: () => { const r = reagendar; setReagendar(null); abrirEntrada(r.e, r.dia, true); },
+    onClose: () => setReagendar(null)
+  }), agendando && /*#__PURE__*/React.createElement(AgendarModal, {
     inicial: agendando,
     projetos: projetos,
     onCotar: cotar,
@@ -6733,6 +6764,41 @@ function CheckinExtraModal({ dia, projetos, log, jaNaLista, onCheckin, onDesfaze
         }))));
 }
 
+
+
+/* Tocar num check-in pendente de outro dia: mover para hoje / amanhã / outra data, ou abrir */
+function ReagendarModal({ e, dia, onMover, onAbrir, onClose }) {
+  const hoje = todayISO(), amanha = somaDias(hoje, 1);
+  const [outra, setOutra] = useState(null);
+  useEffect(() => {
+    const k = ev => { if (ev.key === "Escape") onClose(); };
+    window.addEventListener("keydown", k);
+    return () => window.removeEventListener("keydown", k);
+  }, []);
+  const nome = e.p ? e.p.projeto : (e.item && e.item.titulo) || "Compromisso";
+  const vig = e.p && e.tipo === "projeto" ? etapaVigente(e.p) : null;
+  const rot = d => d === hoje ? "hoje" : d === somaDias(hoje, -1) ? "ontem" : d === amanha ? "amanhã"
+    : diaLocal(d).toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "short" }).replace(".", "");
+  const opc = (txt, sub, fn, prim) => ce("button", { className: "pomo-tlinha", onClick: fn, style: prim ? { background: "var(--lime-soft)" } : null },
+    ce("span", { style: { flex: 1 } }, ce("span", { className: "nm", style: prim ? { color: "var(--lime)" } : null }, txt), sub && ce("span", { className: "sb" }, sub)));
+  return ce("div", { className: "modal-bg", onClick: onClose },
+    ce("div", { className: "modal fade", onClick: ev => ev.stopPropagation() },
+      ce("div", { className: "row", style: { justifyContent: "space-between", gap: 10 } },
+        ce("div", { style: { minWidth: 0 } },
+          ce("div", { className: "pomo-h" }, "📅 Check-in de " + rot(dia)),
+          ce("div", { style: { fontSize: 16, fontWeight: 600, marginTop: 4 } }, (e.p && e.p.emoji ? e.p.emoji + " " : "📌 ") + nome),
+          vig && ce("div", { style: { fontSize: 12, color: "var(--text-3)", marginTop: 2 } }, vig.texto)),
+        ce("button", { className: "loja-mini", onClick: onClose, "aria-label": "Fechar" }, svgIcone("x", 16))),
+      ce("div", { style: { marginTop: 12 } },
+        dia !== hoje && opc("Reagendar para hoje", e.hora ? "mantém o horário " + e.hora + " · aparece na sidebar" : "aparece na lista de hoje e na sidebar", () => onMover(hoje), true),
+        dia !== amanha && opc("Reagendar para amanhã", null, () => onMover(amanha)),
+        outra === null
+          ? opc("Escolher outra data…", null, () => setOutra(hoje))
+          : ce("div", { className: "row", style: { gap: 8, padding: "10px 8px", borderTop: "1px solid var(--border)" } },
+              ce("input", { type: "date", value: outra, onChange: ev => setOutra(ev.target.value), autoFocus: true }),
+              ce("button", { className: "btn btn-primary", style: { flex: "none" }, disabled: !outra || outra === dia, onClick: () => onMover(outra) }, "Mover")),
+        opc(e.item ? "Abrir o compromisso" : "Abrir o projeto", "editar sem mover", onAbrir))));
+}
 
 ReactDOM.createRoot(document.getElementById("root")).render(/*#__PURE__*/React.createElement(App, null));
 </script>
